@@ -51,9 +51,10 @@ namespace WindowsFormsApp9
             // 2. Ορίζεις ποια στήλη θα βλέπει ο χρήστης
             comboBox1.DisplayMember = "FullName";
 
-            // 3. Ορίζεις ποια στήλη θα είναι η "κρυφή" τιμή (το κλειδί)
+            //seffqwerf
             comboBox1.ValueMember = "AM";
-            comboBox1.SelectedValue = 229627;
+            Console.WriteLine("ERG");
+            comboBox1.SelectedValue = 229627   ;
 
         }
 
