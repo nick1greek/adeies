@@ -68,7 +68,7 @@ namespace WindowsFormsApp9
 
             
             comboBox1.ValueMember = "AM";
-            Console.WriteLine("ERG");
+            //Console.WriteLine("ERG");
             comboBox1.SelectedValue = 229627   ;
 
            
@@ -122,7 +122,7 @@ namespace WindowsFormsApp9
                     textBox5.Text = row["PATRWNYMO"].ToString();
                     textBox6.Text = row["MHTRWNYMO"].ToString();
                 }
-                LoadAdeies();
+                //LoadAdeies();
             }
             else
             {
