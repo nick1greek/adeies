@@ -1,18 +1,26 @@
 ﻿using MySql.Data.MySqlClient;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace WindowsFormsApp9
 {
     public partial class Form1 : Form
     {
+        MySql.Data.MySqlClient.MySqlConnection conn;
+        string connStr;
+        DataTable adeiesTable;
+        MySqlDataAdapter adeiesAdapter;
+        int AM;
         public Form1()
         {
             InitializeComponent();
@@ -20,10 +28,9 @@ namespace WindowsFormsApp9
 
         private void Form1_Load(object sender, EventArgs e)
         {
-            string connStr =
-        "server=localhost;user=root;database=movedb;port=3306;password=root;CHARSET=greek";
+             connStr ="server=localhost;user=root;database=movedb;port=3306;password=root;CHARSET=greek";
             
-            MySql.Data.MySqlClient.MySqlConnection conn = new MySql.Data.MySqlClient.MySqlConnection(connStr);
+             conn = new MySql.Data.MySqlClient.MySqlConnection(connStr);
             try
             {
                 conn.Open();
@@ -31,7 +38,7 @@ namespace WindowsFormsApp9
             catch { }
 
             string queryString = @"
-            SELECT AM,
+            SELECT AM,EPWNYMO, ONOMA, PATRWNYMO, MHTRWNYMO,
                    CONCAT(EPWNYMO,' ',ONOMA,' ',PATRWNYMO,' ',KLADOS) AS FullName
             FROM stoixeia
             ORDER BY EPWNYMO ASC, ONOMA ASC, PATRWNYMO ASC";
@@ -41,7 +48,7 @@ namespace WindowsFormsApp9
             var stoixeia = new DataSet();
             adapter.Fill(stoixeia, "stoixeia");
 
-            DataTable table = stoixeia.Tables["stoixeia"];
+            //DataTable table = stoixeia.Tables["stoixeia"];
 
             comboBox1.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
             comboBox1.AutoCompleteSource = AutoCompleteSource.ListItems;
@@ -51,20 +58,32 @@ namespace WindowsFormsApp9
             // 2. Ορίζεις ποια στήλη θα βλέπει ο χρήστης
             comboBox1.DisplayMember = "FullName";
 
-            //seffqwerf
+            
             comboBox1.ValueMember = "AM";
             Console.WriteLine("ERG");
             comboBox1.SelectedValue = 229627   ;
 
+           
         }
 
         private void comboBox1_SelectedValueChanged(object sender, EventArgs e)
 
         {
-            if (comboBox1.SelectedValue != null)
+            
+
+            if (comboBox1.SelectedValue != null && comboBox1.SelectedValue is int)
             {
+                AM = (int)comboBox1.SelectedValue;
                 textBox1.Text = comboBox1.SelectedValue.ToString();
+                if (comboBox1.SelectedItem is DataRowView row)
+                {
+                    textBox2.Text = row["AM"].ToString();
+                    textBox3.Text = row["EPWNYMO"].ToString();
+                    textBox4.Text = row["ONOMA"].ToString();
+                }
+                LoadAdeies();
             }
+
         }
 
         private void textBox1_TextChanged(object sender, EventArgs e)
@@ -75,6 +94,8 @@ namespace WindowsFormsApp9
                 return;
             }
 
+            AM = typedAM;
+
             DataTable dt = comboBox1.DataSource as DataTable;
             if (dt == null) return;
 
@@ -84,6 +105,16 @@ namespace WindowsFormsApp9
             if (rows.Length > 0)
             {
                 comboBox1.SelectedValue = rows[0]["AM"];
+
+                if (comboBox1.SelectedItem is DataRowView row)
+                {
+                    textBox2.Text = row["AM"].ToString();
+                    textBox3.Text = row["EPWNYMO"].ToString();
+                    textBox4.Text = row["ONOMA"].ToString();
+                    textBox5.Text = row["PATRWNYMO"].ToString();
+                    textBox6.Text = row["MHTRWNYMO"].ToString();
+                }
+                LoadAdeies();
             }
             else
             {
@@ -91,6 +122,93 @@ namespace WindowsFormsApp9
             }
         }
 
-        
+
+        private void LoadAdeies()
+        {
+            
+                string query = "SELECT adeies.* FROM adeies WHERE AM = @AM";
+
+                adeiesAdapter = new MySqlDataAdapter(query, conn);
+                adeiesAdapter.SelectCommand.Parameters.AddWithValue("@AM", AM);
+
+                // VERY IMPORTANT → Needed for automatic update
+                MySqlCommandBuilder builder = new MySqlCommandBuilder(adeiesAdapter);
+
+                adeiesTable = new DataTable();
+                adeiesAdapter.Fill(adeiesTable);
+
+                dataGridView1.DataSource = adeiesTable;
+
+                // Optional: Make OrderId readonly
+                //dataGridView1.Columns["AM"].ReadOnly = true;
+
+                dataGridView1.AutoGenerateColumns = false;
+
+                dataGridView1.Columns.Clear();
+
+                DataGridViewTextBoxColumn colAR_PROTOCOL = new DataGridViewTextBoxColumn();
+                colAR_PROTOCOL.Name = "AR_PROTOCOL";
+                colAR_PROTOCOL.HeaderText = "ΑΡ_ΠΡΩΤΟΚΟΛΛΟΥ";
+                colAR_PROTOCOL.DataPropertyName = "AR_PROTOCOL";   // must match property name in your data source
+                dataGridView1.Columns.Add(colAR_PROTOCOL);
+
+                DataGridViewTextBoxColumn colDATE_PROTOCOL = new DataGridViewTextBoxColumn();
+                colDATE_PROTOCOL.Name = "DATE_PROTOCOL";
+                colDATE_PROTOCOL.HeaderText = "ΗΜΕΡΟΜΗΝΙΑ ΠΡΩΤΟΚΟΛΛΟΥ";
+                colDATE_PROTOCOL.DataPropertyName = "DATE_PROTOCOL";
+                dataGridView1.Columns.Add(colDATE_PROTOCOL);
+
+                DataGridViewTextBoxColumn colLEAVE_NO = new DataGridViewTextBoxColumn();
+                colLEAVE_NO.Name = "LEAVE_NO";
+                colLEAVE_NO.HeaderText = "ΚΩΔΙΚΟΣ ΑΔΕΙΑΣ";
+                colLEAVE_NO.DataPropertyName = "LEAVE_NO";
+                dataGridView1.Columns.Add(colLEAVE_NO);
+
+                DataGridViewTextBoxColumn colAPO = new DataGridViewTextBoxColumn();
+                colAPO.Name = "APO";
+                colAPO.HeaderText = "ΑΠΟ";
+                colAPO.DataPropertyName = "APO";
+                dataGridView1.Columns.Add(colAPO);
+
+                DataGridViewTextBoxColumn colEWS = new DataGridViewTextBoxColumn();
+                colEWS.Name = "EWS";
+                colEWS.HeaderText = "ΕΩΣ";
+                colEWS.DataPropertyName = "EWS";
+                dataGridView1.Columns.Add(colEWS);
+
+                DataGridViewTextBoxColumn colDAYS = new DataGridViewTextBoxColumn();
+                colDAYS.Name = "DAYS";
+                colDAYS.HeaderText = "ΗΜΕΡΕΣ";
+                colDAYS.DataPropertyName = "DAYS";
+                dataGridView1.Columns.Add(colDAYS);
+
+
+
+            
+        }
+
+        private void buttonSave_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                dataGridView1.EndEdit();
+                //adeiesBS.EndEdit();
+                foreach (DataRow row in adeiesTable.Rows)
+                {
+                    if (row.RowState == DataRowState.Added)
+                    {
+                        row["AM"] = AM; // AM of the currently selected person
+                    }
+                }
+
+                int rows = adeiesAdapter.Update(adeiesTable);
+
+                MessageBox.Show(rows + " record(s) updated successfully!");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error: " + ex.Message);
+            }
+        }
     }
 }
