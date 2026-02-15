@@ -20,6 +20,10 @@ namespace WindowsFormsApp9
         string connStr;
         DataTable adeiesTable;
         MySqlDataAdapter adeiesAdapter;
+
+        DataTable stoixeiaTable;
+        MySqlDataAdapter stoixeiaAdapter;
+
         int AM;
         public Form1()
         {
@@ -43,17 +47,21 @@ namespace WindowsFormsApp9
             FROM stoixeia
             ORDER BY EPWNYMO ASC, ONOMA ASC, PATRWNYMO ASC";
 
-            
-            var adapter = new MySqlDataAdapter(queryString, conn);
-            var stoixeia = new DataSet();
-            adapter.Fill(stoixeia, "stoixeia");
+
+            stoixeiaAdapter = new MySqlDataAdapter(queryString, conn);
+            MySqlCommandBuilder stoixeiaBuilder = new MySqlCommandBuilder(stoixeiaAdapter);
+
+            stoixeiaTable = new DataTable();
+            stoixeiaAdapter.Fill(stoixeiaTable);
+
+            comboBox1.DataSource = stoixeiaTable;
 
             //DataTable table = stoixeia.Tables["stoixeia"];
 
             comboBox1.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
             comboBox1.AutoCompleteSource = AutoCompleteSource.ListItems;
 
-            comboBox1.DataSource = stoixeia.Tables["stoixeia"];
+            //comboBox1.DataSource = stoixeia.Tables["stoixeia"];
 
             // 2. Ορίζεις ποια στήλη θα βλέπει ο χρήστης
             comboBox1.DisplayMember = "FullName";
@@ -191,19 +199,31 @@ namespace WindowsFormsApp9
         {
             try
             {
+
+                // ----- Update stoixeia -----
+                if (comboBox1.SelectedItem is DataRowView row)
+                {
+                    row["EPWNYMO"] = textBox3.Text;
+                    row["ONOMA"] = textBox4.Text;
+                    row["PATRWNYMO"] = textBox5.Text;
+                    row["MHTRWNYMO"] = textBox6.Text;
+                }
+
+                stoixeiaAdapter.Update(stoixeiaTable);
+
                 dataGridView1.EndEdit();
                 //adeiesBS.EndEdit();
-                foreach (DataRow row in adeiesTable.Rows)
+                foreach (DataRow row2 in adeiesTable.Rows)
                 {
-                    if (row.RowState == DataRowState.Added)
+                    if (row2.RowState == DataRowState.Added)
                     {
-                        row["AM"] = AM; // AM of the currently selected person
+                        row2["AM"] = AM; // AM of the currently selected person
                     }
                 }
 
                 int rows = adeiesAdapter.Update(adeiesTable);
 
-                MessageBox.Show(rows + " record(s) updated successfully!");
+                MessageBox.Show(rows + " record(s) updated successfully in adeies table!");
             }
             catch (Exception ex)
             {
