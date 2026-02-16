@@ -146,9 +146,10 @@ namespace WindowsFormsApp9
                 adeiesAdapter.Fill(adeiesTable);
 
                 dataGridView1.DataSource = adeiesTable;
+                //dataGridView1.Dock = DockStyle.Fill;
 
-                // Optional: Make OrderId readonly
-                //dataGridView1.Columns["AM"].ReadOnly = true;
+            // Optional: Make OrderId readonly
+            //dataGridView1.Columns["AM"].ReadOnly = true;
 
                 dataGridView1.AutoGenerateColumns = false;
 
@@ -160,11 +161,12 @@ namespace WindowsFormsApp9
                 colAR_PROTOCOL.DataPropertyName = "AR_PROTOCOL";   // must match property name in your data source
                 dataGridView1.Columns.Add(colAR_PROTOCOL);
 
-                DataGridViewTextBoxColumn colDATE_PROTOCOL = new DataGridViewTextBoxColumn();
+                CalendarColumn colDATE_PROTOCOL = new CalendarColumn();
                 colDATE_PROTOCOL.Name = "DATE_PROTOCOL";
                 colDATE_PROTOCOL.HeaderText = "ΗΜΕΡΟΜΗΝΙΑ ΠΡΩΤΟΚΟΛΛΟΥ";
                 colDATE_PROTOCOL.DataPropertyName = "DATE_PROTOCOL";
                 dataGridView1.Columns.Add(colDATE_PROTOCOL);
+
 
                 DataGridViewTextBoxColumn colLEAVE_NO = new DataGridViewTextBoxColumn();
                 colLEAVE_NO.Name = "LEAVE_NO";
@@ -172,13 +174,13 @@ namespace WindowsFormsApp9
                 colLEAVE_NO.DataPropertyName = "LEAVE_NO";
                 dataGridView1.Columns.Add(colLEAVE_NO);
 
-                DataGridViewTextBoxColumn colAPO = new DataGridViewTextBoxColumn();
+                CalendarColumn colAPO = new CalendarColumn();
                 colAPO.Name = "APO";
                 colAPO.HeaderText = "ΑΠΟ";
                 colAPO.DataPropertyName = "APO";
                 dataGridView1.Columns.Add(colAPO);
 
-                DataGridViewTextBoxColumn colEWS = new DataGridViewTextBoxColumn();
+                CalendarColumn colEWS = new CalendarColumn();
                 colEWS.Name = "EWS";
                 colEWS.HeaderText = "ΕΩΣ";
                 colEWS.DataPropertyName = "EWS";
