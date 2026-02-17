@@ -1,4 +1,5 @@
-﻿using MySql.Data.MySqlClient;
+﻿using Microsoft.Reporting.WinForms;
+using MySql.Data.MySqlClient;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -71,7 +72,8 @@ namespace WindowsFormsApp9
             //Console.WriteLine("ERG");
             comboBox1.SelectedValue = 229627   ;
 
-           
+
+            //this.reportViewer1.RefreshReport();
         }
 
         private void comboBox1_SelectedValueChanged(object sender, EventArgs e)
@@ -144,6 +146,7 @@ namespace WindowsFormsApp9
 
                 adeiesTable = new DataTable();
                 adeiesAdapter.Fill(adeiesTable);
+                
 
                 dataGridView1.DataSource = adeiesTable;
                 //dataGridView1.Dock = DockStyle.Fill;
@@ -231,6 +234,12 @@ namespace WindowsFormsApp9
             {
                 MessageBox.Show("Error: " + ex.Message);
             }
+        }
+
+        private void btnReport_Click(object sender, EventArgs e)
+        {
+            ReportForm frm = new ReportForm(adeiesTable);
+            frm.ShowDialog();
         }
     }
 }

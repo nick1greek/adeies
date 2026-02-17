@@ -113,6 +113,14 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="adeiesDataSet.cs">
+      <DependentUpon>adeiesDataSet.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="adeiesDataSet.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>adeiesDataSet.xsd</DependentUpon>
+    </Compile>
     <Compile Include="CalendarCell.cs" />
     <Compile Include="CalendarColumn.cs" />
     <Compile Include="CalendarEditingControl.cs">
@@ -126,6 +134,12 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ReportForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ReportForm.Designer.cs">
+      <DependentUpon>ReportForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="SqlServerTypes\Loader.cs" />
     <EmbeddedResource Include="Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>
@@ -139,6 +153,23 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
+    <Content Include="Report1.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <EmbeddedResource Include="ReportForm.resx">
+      <DependentUpon>ReportForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <None Include="adeiesDataSet.xsc">
+      <DependentUpon>adeiesDataSet.xsd</DependentUpon>
+    </None>
+    <None Include="adeiesDataSet.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>adeiesDataSet.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="adeiesDataSet.xss">
+      <DependentUpon>adeiesDataSet.xsd</DependentUpon>
+    </None>
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
