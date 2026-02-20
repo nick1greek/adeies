@@ -1,4 +1,5 @@
-﻿using Microsoft.Reporting.WinForms;
+﻿using Google.Protobuf.WellKnownTypes;
+using Microsoft.Reporting.WinForms;
 using MySql.Data.MySqlClient;
 using System;
 using System.Collections;
@@ -241,5 +242,47 @@ namespace WindowsFormsApp9
             ReportForm frm = new ReportForm(adeiesTable);
             frm.ShowDialog();
         }
+
+        private void buttonChangeAM_Click(object sender, EventArgs e)
+        {
+            using (InputAMDialog dlg = new InputAMDialog())
+            {
+                if (dlg.ShowDialog() == DialogResult.OK)
+                {
+                   
+                    if (EmployeeExists(dlg.UserInput1)){
+                        if (!EmployeeExists(dlg.UserInput2))
+                        {
+                        MessageBox.Show("Ο υπάλληλος με ΑΜ: " + dlg.UserInput1 + " πράγματι υπάρχει και ο " + dlg.UserInput2 + " δεν υπάρχει!");
+                        }
+                        
+                    }
+
+                    //MessageBox.Show("You entered: " + value);
+                }
+            }
+        }
+
+        private bool EmployeeExists(string am)
+        {
+            string connectionString = "server=localhost;user=root;database=movedb;port=3306;password=root;CHARSET=greek;";
+
+            using (MySqlConnection con = new MySqlConnection(connectionString))
+            {
+                string query = "SELECT COUNT(*) FROM stoixeia WHERE AM = @am";
+
+                using (MySqlCommand cmd = new MySqlCommand(query, con))
+                {
+                    cmd.Parameters.AddWithValue("@am", am);
+
+                    con.Open();
+                    object result = cmd.ExecuteScalar();
+                    int count = Convert.ToInt32(result);
+
+                    return count > 0;
+                }
+            }
+        }
+
     }
 }
