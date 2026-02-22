@@ -27,9 +27,12 @@ namespace WindowsFormsApp9
         MySqlDataAdapter stoixeiaAdapter;
 
         int AM;
-        public Form1()
+
+        private string _username;
+        public Form1(string username)
         {
             InitializeComponent();
+            _username=username;
         }
 
         private void Form1_Load(object sender, EventArgs e)
@@ -350,9 +353,10 @@ namespace WindowsFormsApp9
                 }
             }
         }
-    
-    
-    
-    
+
+        private void Form1_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            Application.Exit(); // exit app when main form closes
+        }
     }
 }

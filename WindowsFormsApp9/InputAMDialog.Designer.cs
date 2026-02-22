@@ -56,7 +56,7 @@
             // buttonOK
             // 
             this.buttonOK.BackColor = System.Drawing.Color.Silver;
-            this.buttonOK.Location = new System.Drawing.Point(192, 99);
+            this.buttonOK.Location = new System.Drawing.Point(305, 12);
             this.buttonOK.Name = "buttonOK";
             this.buttonOK.Size = new System.Drawing.Size(89, 52);
             this.buttonOK.TabIndex = 2;
@@ -66,7 +66,7 @@
             // buttonCancel
             // 
             this.buttonCancel.BackColor = System.Drawing.Color.Silver;
-            this.buttonCancel.Location = new System.Drawing.Point(300, 99);
+            this.buttonCancel.Location = new System.Drawing.Point(305, 80);
             this.buttonCancel.Name = "buttonCancel";
             this.buttonCancel.Size = new System.Drawing.Size(89, 52);
             this.buttonCancel.TabIndex = 3;
