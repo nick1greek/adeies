@@ -43,6 +43,18 @@ namespace WindowsFormsApp9
             }
             catch { }
 
+            LoadStoixeia();
+            
+            
+            //comboBox1.SelectedValue = 229627   ;
+
+            textBox2.ReadOnly = true;
+
+            //this.reportViewer1.RefreshReport();
+        }
+
+        private void LoadStoixeia()
+        {
             string queryString = @"
             SELECT AM,EPWNYMO, ONOMA, PATRWNYMO, MHTRWNYMO,
                    CONCAT(EPWNYMO,' ',ONOMA,' ',PATRWNYMO,' ',KLADOS) AS FullName
@@ -68,13 +80,8 @@ namespace WindowsFormsApp9
             // 2. Ορίζεις ποια στήλη θα βλέπει ο χρήστης
             comboBox1.DisplayMember = "FullName";
 
-            
+
             comboBox1.ValueMember = "AM";
-            //Console.WriteLine("ERG");
-            comboBox1.SelectedValue = 229627   ;
-
-
-            //this.reportViewer1.RefreshReport();
         }
 
         private void comboBox1_SelectedValueChanged(object sender, EventArgs e)
@@ -249,11 +256,22 @@ namespace WindowsFormsApp9
             {
                 if (dlg.ShowDialog() == DialogResult.OK)
                 {
-                   
-                    if (EmployeeExists(dlg.UserInput1)){
-                        if (!EmployeeExists(dlg.UserInput2))
+                    // Validate numeric input
+                    if (!int.TryParse(dlg.UserInput1, out int oldAMInt) ||
+                        !int.TryParse(dlg.UserInput2, out int newAMInt))
+                    {
+                        MessageBox.Show("Τα ΑΜ πρέπει να είναι αριθμοί.");
+                        textBox1.Clear();
+                        textBox2.Clear();
+                        return;
+                    }
+
+                    if (EmployeeExists(oldAMInt)){
+                        if (!EmployeeExists(newAMInt))
                         {
-                        MessageBox.Show("Ο υπάλληλος με ΑΜ: " + dlg.UserInput1 + " πράγματι υπάρχει και ο " + dlg.UserInput2 + " δεν υπάρχει!");
+                            MessageBox.Show("Ο υπάλληλος με ΑΜ: " + dlg.UserInput1 + " πράγματι υπάρχει και ο " + dlg.UserInput2 + " δεν υπάρχει!");
+                            UpdateEmployeeAM(oldAMInt, newAMInt);
+
                         }
                         
                     }
@@ -261,9 +279,11 @@ namespace WindowsFormsApp9
                     //MessageBox.Show("You entered: " + value);
                 }
             }
+            LoadStoixeia();
+            LoadAdeies();
         }
 
-        private bool EmployeeExists(string am)
+        private bool EmployeeExists(int am)
         {
             string connectionString = "server=localhost;user=root;database=movedb;port=3306;password=root;CHARSET=greek;";
 
@@ -284,5 +304,55 @@ namespace WindowsFormsApp9
             }
         }
 
+        private void UpdateEmployeeAM(int oldAM, int newAM)
+        {
+            using (MySqlConnection con = new MySqlConnection(connStr))
+            {
+                con.Open();
+
+                using (MySqlTransaction transaction = con.BeginTransaction())
+                {
+                    try
+                    {
+                        // 1️⃣ Update child table FIRST
+                        string query1 = @"
+                UPDATE adeies
+                SET AM = @newAM
+                WHERE AM = @oldAM;";
+
+                        using (MySqlCommand cmd1 = new MySqlCommand(query1, con, transaction))
+                        {
+                            cmd1.Parameters.AddWithValue("@newAM", newAM);
+                            cmd1.Parameters.AddWithValue("@oldAM", oldAM);
+                            cmd1.ExecuteNonQuery();
+                        }
+
+                        // 2️⃣ Update parent table
+                        string query2 = @"
+                UPDATE stoixeia
+                SET AM = @newAM
+                WHERE AM = @oldAM;";
+
+                        using (MySqlCommand cmd2 = new MySqlCommand(query2, con, transaction))
+                        {
+                            cmd2.Parameters.AddWithValue("@newAM", newAM);
+                            cmd2.Parameters.AddWithValue("@oldAM", oldAM);
+                            cmd2.ExecuteNonQuery();
+                        }
+
+                        transaction.Commit();
+                    }
+                    catch
+                    {
+                        transaction.Rollback();
+                        throw;
+                    }
+                }
+            }
+        }
+    
+    
+    
+    
     }
 }
