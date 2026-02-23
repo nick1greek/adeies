@@ -59,7 +59,7 @@ namespace WindowsFormsApp9
         private void LoadStoixeia()
         {
             string queryString = @"
-            SELECT AM,EPWNYMO, ONOMA, PATRWNYMO, MHTRWNYMO,
+            SELECT AM,EPWNYMO, ONOMA, PATRWNYMO, MHTRWNYMO, KLADOS, ORGANIKH_THESH, SXOLEIO_POY_YPHRETEI, SEX, KINHTO, EPWNYMO_AIT, ONOMA_AIT, THLEFWNO,
                    CONCAT(EPWNYMO,' ',ONOMA,' ',PATRWNYMO,' ',KLADOS) AS FullName
             FROM stoixeia
             ORDER BY EPWNYMO ASC, ONOMA ASC, PATRWNYMO ASC";
@@ -101,6 +101,25 @@ namespace WindowsFormsApp9
                     textBox2.Text = row["AM"].ToString();
                     textBox3.Text = row["EPWNYMO"].ToString();
                     textBox4.Text = row["ONOMA"].ToString();
+                    textBox5.Text = row["PATRWNYMO"].ToString();
+                    textBox6.Text = row["MHTRWNYMO"].ToString();
+                    textBox10.Text = row["EPWNYMO_AIT"].ToString();
+                    textBox9.Text = row["ONOMA_AIT"].ToString();
+                    textBox8.Text = row["KLADOS"].ToString();
+                    textBox7.Text = row["ORGANIKH_THESH"].ToString();
+                    textBox11.Text = row["SXOLEIO_POY_YPHRETEI"].ToString();
+                    textBox13.Text = row["THLEFWNO"].ToString();
+                    textBox12.Text = row["KINHTO"].ToString();
+                    //checkBox1.Checked= row["SEX"].ToString();
+                    if (row["SEX"].ToString() == "1")
+                    {
+                        checkBox1.Checked = true;
+                    }
+                    else
+                    {
+                        checkBox1.Checked = false;
+                    }
+
                 }
                 LoadAdeies();
             }
@@ -127,14 +146,14 @@ namespace WindowsFormsApp9
             {
                 comboBox1.SelectedValue = rows[0]["AM"];
 
-                if (comboBox1.SelectedItem is DataRowView row)
-                {
-                    textBox2.Text = row["AM"].ToString();
-                    textBox3.Text = row["EPWNYMO"].ToString();
-                    textBox4.Text = row["ONOMA"].ToString();
-                    textBox5.Text = row["PATRWNYMO"].ToString();
-                    textBox6.Text = row["MHTRWNYMO"].ToString();
-                }
+                //if (comboBox1.SelectedItem is DataRowView row)
+                //{
+                   // textBox2.Text = row["AM"].ToString();
+                   // textBox3.Text = row["EPWNYMO"].ToString();
+                   // textBox4.Text = row["ONOMA"].ToString();
+                   // textBox5.Text = row["PATRWNYMO"].ToString();
+                    //textBox6.Text = row["MHTRWNYMO"].ToString();
+                //}
                 //LoadAdeies();
             }
             else
