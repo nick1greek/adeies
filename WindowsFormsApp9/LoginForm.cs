@@ -15,6 +15,7 @@ namespace WindowsFormsApp9
         public LoginForm()
         {
             InitializeComponent();
+            this.AcceptButton = button1;
         }
 
         private void button1_Click(object sender, EventArgs e)

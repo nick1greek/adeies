@@ -72,6 +72,7 @@
             this.buttonCancel.TabIndex = 3;
             this.buttonCancel.Text = "ΑΚΥΡΩΣΗ";
             this.buttonCancel.UseVisualStyleBackColor = false;
+            //this.buttonCancel.Click += new System.EventHandler(this.buttonCancel_Click);
             // 
             // textBox2
             // 
@@ -79,7 +80,7 @@
             this.textBox2.Name = "textBox2";
             this.textBox2.Size = new System.Drawing.Size(91, 22);
             this.textBox2.TabIndex = 5;
-            this.textBox2.TextChanged += new System.EventHandler(this.textBox2_TextChanged);
+            //this.textBox2.TextChanged += new System.EventHandler(this.textBox2_TextChanged);
             // 
             // label2
             // 

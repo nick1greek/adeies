@@ -36,18 +36,20 @@
             // label1
             // 
             this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.3F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(161)));
             this.label1.Location = new System.Drawing.Point(12, 17);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(305, 48);
+            this.label1.Size = new System.Drawing.Size(319, 51);
             this.label1.TabIndex = 0;
             this.label1.Text = "Παρακαλώ γράψτε το ονοματεπώνυμο του\r\nυπαλλήλου που θα εμφανίζεται στις πληροφορί" +
     "ες\r\nστο έντυπο της άδειας";
             // 
             // textBox1
             // 
+            this.textBox1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.3F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(161)));
             this.textBox1.Location = new System.Drawing.Point(12, 91);
             this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(302, 22);
+            this.textBox1.Size = new System.Drawing.Size(302, 23);
             this.textBox1.TabIndex = 1;
             this.textBox1.Text = "Γράψε το Επώνυμο-Όνομα ΕΔΩ";
             // 
