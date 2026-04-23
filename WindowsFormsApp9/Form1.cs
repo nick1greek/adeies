@@ -3,7 +3,9 @@ using Microsoft.Office.Interop.Word;
 using Microsoft.Reporting.WinForms;
 using Microsoft.ReportingServices.ReportProcessing.ReportObjectModel;
 using MySql.Data.MySqlClient;
+using Mysqlx.Crud;
 using Org.BouncyCastle.Asn1.Cmp;
+using Org.BouncyCastle.Asn1.Cms;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -46,7 +48,7 @@ namespace WindowsFormsApp9
         DataTable kwdikoiAdeiwnTable;
         MySqlDataAdapter kwdikoiAdeiwnAdapter;
 
-        int AM;
+        String AM;
         int adeiesRowSelected;
         String epwnymo;
         String onoma;
@@ -85,9 +87,9 @@ namespace WindowsFormsApp9
             textBox11.Tag = "SXOLEIO_POY_YPHRETEI";
             textBox12.Tag = "KINHTO";
             textBox13.Tag = "THLEFWNO";
-            connStr ="server=localhost;user=root;database=movedb;port=3306;password=root;CHARSET=greek";
-            
-             conn = new MySql.Data.MySqlClient.MySqlConnection(connStr);
+            connStr ="server=KT-484054;user=root;database=movedb;port=3306;password=root;CHARSET=greek";
+            //connStr = "server=localhost;user=root;database=movedb;port=3306;password=root;CHARSET=greek";
+            conn = new MySql.Data.MySqlClient.MySqlConnection(connStr);
             try
             {
                 conn.Open();
@@ -114,16 +116,42 @@ namespace WindowsFormsApp9
             if (dataGridView1.Columns.Count == 0)
             {
                 dataGridView1.Columns.Clear();
-
+                //IMEROM_AITISI
                 dataGridView1.Columns.Add(new DataGridViewTextBoxColumn { Name = "AR_PROTOCOL", DataPropertyName = "AR_PROTOCOL", HeaderText = "ΑΡ_ΠΡΩΤΟΚΟΛΛΟΥ" });
-                dataGridView1.Columns.Add(new CalendarColumn { Name = "DATE_PROTOCOL", DataPropertyName = "DATE_PROTOCOL", HeaderText = "ΗΜΕΡΟΜΗΝΙΑ ΠΡΩΤΟΚΟΛΛΟΥ" });
-                dataGridView1.Columns.Add(new DataGridViewComboBoxColumn { Name = "LEAVE_NO", DataPropertyName = "LEAVE_NO", HeaderText = "ΚΩΔΙΚΟΣ ΑΔΕΙΑΣ" });
-                dataGridView1.Columns.Add(new CalendarColumn { Name = "APO", DataPropertyName = "APO", HeaderText = "ΑΠΟ" });
-                dataGridView1.Columns.Add(new CalendarColumn { Name = "EWS", DataPropertyName = "EWS", HeaderText = "ΕΩΣ" });
+                dataGridView1.Columns.Add(new DataGridViewTextBoxColumn { Name = "DATE_PROTOCOL", DataPropertyName = "DATE_PROTOCOL", HeaderText = "ΗΜΕΡΟΜΗΝΙΑ ΠΡΩΤΟΚΟΛΛΟΥ" });
+                dataGridView1.Columns.Add(new DataGridViewTextBoxColumn { Name = "IMEROM_AITISI", DataPropertyName = "IMEROM_AITISI", HeaderText = "ΗΜΕΡΟΜΗΝΙΑ ΑΙΤΗΣΗΣ" });
+                dataGridView1.Columns.Add(new DataGridViewTextBoxColumn { Name = "LEAVE_NO", DataPropertyName = "LEAVE_NO", HeaderText = "ΚΩΔΙΚΟΣ ΑΔΕΙΑΣ" });
+                dataGridView1.Columns.Add(new DataGridViewTextBoxColumn { Name = "APO", DataPropertyName = "APO", HeaderText = "ΑΠΟ" });
+                dataGridView1.Columns.Add(new DataGridViewTextBoxColumn { Name = "EWS", DataPropertyName = "EWS", HeaderText = "ΕΩΣ" });
                 dataGridView1.Columns.Add(new DataGridViewTextBoxColumn { Name = "DAYS", DataPropertyName = "DAYS", HeaderText = "ΗΜΕΡΕΣ" });
+                dataGridView1.Columns.Add(new DataGridViewTextBoxColumn { Name = "PROS_A_THMIA", DataPropertyName = "PROS_A_THMIA", HeaderText = "ΠΡΟΣ Α'ΘΜΙΑ" });
+                dataGridView1.Columns.Add(new DataGridViewTextBoxColumn { Name = "APO_A_THMIA", DataPropertyName = "APO_A_THMIA", HeaderText = "ΑΠΟ Α'ΘΜΙΑ" });
+                dataGridView1.Columns.Add(new DataGridViewTextBoxColumn { Name = "HMERES_NOSHLEIAS", DataPropertyName = "HMERES_NOSHLEIAS", HeaderText = "ΗΜΕΡΕΣ ΝΟΣΗΛΕΙΑΣ" });
+                dataGridView1.Columns.Add(new DataGridViewTextBoxColumn { Name = "BEBAIWSH", DataPropertyName = "BEBAIWSH", HeaderText = "ΒΕΒΑΙΩΣΗ" });
+                dataGridView1.Columns.Add(new DataGridViewTextBoxColumn { Name = "FOREAS_BEBAIWSHS", DataPropertyName = "FOREAS_BEBAIWSHS", HeaderText = "ΦΟΡΕΑΣ ΒΕΒΑΙΩΣΗΣ" });
+                dataGridView1.Columns.Add(new DataGridViewTextBoxColumn { Name = "HMER_TOKETOU", DataPropertyName = "HMER_TOKETOU", HeaderText = "ΗΜΕΡΟΜΗΝΙΑ ΤΟΚΕΤΟΥ" });
+                dataGridView1.Columns.Add(new DataGridViewTextBoxColumn { Name = "child_no", DataPropertyName = "child_no", HeaderText = "ΑΡΙΘΜ. ΤΕΚΝΟΥ" });
+                dataGridView1.Columns.Add(new DataGridViewTextBoxColumn { Name = "child_birth_date", DataPropertyName = "child_birth_date", HeaderText = "ΗΜΕΡΟΜ. ΓΕΝΝ. ΤΕΚΝΟΥ" });
+                dataGridView1.Columns.Add(new DataGridViewTextBoxColumn { Name = "AAA_salary_start_date", DataPropertyName = "AAA_salary_start_date", HeaderText = "ΗΜΕΡΟΜ. ΕΝΑΡΞΗΣ ΜΙΣΘΟΥ ΑΑΑ" });
+                dataGridView1.Columns.Add(new DataGridViewTextBoxColumn { Name = "AAA_salary_end_date", DataPropertyName = "AAA_salary_end_date", HeaderText = "ΗΜΕΡΟΜ. ΛΗΞΗΣ ΜΙΣΘΟΥ ΑΑΑ" });
 
-                
+
             }
+            tabPage1.AutoScroll = true;
+            tabPage2.AutoScroll = true;
+            dataGridView1.DefaultCellStyle.Font = new System.Drawing.Font("Microsoft Sans Serif", 10, FontStyle.Bold);
+            dataGridView1.DefaultCellStyle.ForeColor = Color.Black;
+            dataGridView1.EnableHeadersVisualStyles = false;
+            dataGridView1.ColumnHeadersDefaultCellStyle.Font =
+            new System.Drawing.Font("Microsoft Sans Serif", 10);
+            dataGridView1.ColumnHeadersDefaultCellStyle.ForeColor = Color.Blue;
+            dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None;
+            dataGridView1.ScrollBars = ScrollBars.Both;
+
+            /*dataGridView1.DefaultValuesNeeded += (s, ev) =>
+            {
+                ev.Row.Cells["APO"].Value = DateTime.Now;
+            };*/
 
             dataGridView2.AutoGenerateColumns = false;
             dataGridView2.DataSource = bsKladoi;
@@ -132,9 +160,12 @@ namespace WindowsFormsApp9
                 dataGridView2.Columns.Clear();
 
                 dataGridView2.Columns.Add(new DataGridViewTextBoxColumn { Name = "KLADOS", DataPropertyName = "KLADOS", HeaderText = "ΚΛΑΔΟΣ" });
-                dataGridView2.Columns.Add(new DataGridViewTextBoxColumn { Name = "PERIGRAGH", DataPropertyName = "PERIGRAGH", HeaderText = "ΠΕΡΙΓΡΑΦΗ" });
-                
+                dataGridView2.Columns.Add(new DataGridViewTextBoxColumn { Name = "PERIGRAFH", DataPropertyName = "PERIGRAFH", HeaderText = "ΠΕΡΙΓΡΑΦΗ" });
+                dataGridView2.Columns[1].Width = 500;
             }
+
+            dataGridView2.DefaultCellStyle.Font = new System.Drawing.Font("Microsoft Sans Serif", 10, FontStyle.Bold);
+            dataGridView2.DefaultCellStyle.ForeColor = Color.Black;
 
             LoadTitlos();
             LoadKwdikoiAdeiwn();
@@ -143,12 +174,13 @@ namespace WindowsFormsApp9
             radioButton2.Checked = false;
             tableLayoutPanel4.Visible = true;
             dataGridView2.Visible = false;
+            buttonTransferToWord.Enabled = false;
 
         }
 
         private void LoadKwdikoiAdeiwn()
         {
-            string queryString = @"SELECT KWDIKOS_ADEIAS, THEMA, LEKTIKO, d1, d2, d3, d4,d5,d6,d7,d8,d9, d10 FROM eidos_adeias";
+            string queryString = @"SELECT KWDIKOS_ADEIAS, THEMA, LEKTIKO, d1, d2, d3, d4,d5,d6,d7,d8,d9, d10 FROM eidos_adeias order by KWDIKOS_ADEIAS";
 
             kwdikoiAdeiwnTable = new DataTable();
             kwdikoiAdeiwnAdapter = new MySqlDataAdapter(queryString, conn);
@@ -156,10 +188,10 @@ namespace WindowsFormsApp9
             kwdikoiAdeiwnAdapter.MissingSchemaAction = MissingSchemaAction.AddWithKey;
             kwdikoiAdeiwnAdapter.Fill(kwdikoiAdeiwnTable);
 
-            DataGridViewComboBoxColumn col =(DataGridViewComboBoxColumn)dataGridView1.Columns["LEAVE_NO"];
+            //DataGridViewComboBoxColumn col =(DataGridViewComboBoxColumn)dataGridView1.Columns["LEAVE_NO"];
 
-            col.DataSource = kwdikoiAdeiwnTable;
-            col.ValueMember = "KWDIKOS_ADEIAS";
+            //col.DataSource = kwdikoiAdeiwnTable;
+            //col.ValueMember = "KWDIKOS_ADEIAS";
 
             if (!kwdikoiAdeiwnTable.Columns.Contains("Display"))
             {
@@ -169,7 +201,7 @@ namespace WindowsFormsApp9
                     "KWDIKOS_ADEIAS + ' ' + THEMA"
                 );
             }
-            col.DisplayMember = "KWDIKOS_ADEIAS";
+            //col.DisplayMember = "KWDIKOS_ADEIAS";
 
             kwdikoiAdeiwnAdapter.UpdateCommand = new MySqlCommand(
 @"UPDATE eidos_adeias SET
@@ -293,7 +325,7 @@ WHERE KWDIKOS_ADEIAS=@KWDIKOS_ADEIAS", conn);
             t32.DataBindings.Add("Text", bsTitlos, "t32", true);
             //t33.DataBindings.Add("Text", bsTitlos, "t33", true);
             t33.ReadOnly = true;
-            t33.Text = _username;
+            t33.Text =": " + _username;
             t34.DataBindings.Add("Text", bsTitlos, "t34", true);
             t35.DataBindings.Add("Text", bsTitlos, "t35", true);
             t36.DataBindings.Add("Text", bsTitlos, "t36", true);
@@ -329,7 +361,7 @@ ORDER BY EPWNYMO ASC, ONOMA ASC, PATRWNYMO ASC";
                 stoixeiaTable.Columns.Add(
                     "FullName",
                     typeof(string),
-                    "EPWNYMO + ' ' + ONOMA + ' ' + PATRWNYMO + ' ' + KLADOS"
+                    "EPWNYMO + ' ' + ONOMA + ' ' + ISNULL(PATRWNYMO, '') + ' ' + KLADOS"
                 );
             }
 
@@ -390,9 +422,9 @@ ORDER BY EPWNYMO ASC, ONOMA ASC, PATRWNYMO ASC";
             {
                 if (bsEmployees.Current == null) return;
                 DataRowView row = (DataRowView)bsEmployees.Current;
-                epwnymo = row["EPWNYMO"].ToString();
-                onoma = row["ONOMA"].ToString();
-                AM = Convert.ToInt32(row["AM"]);
+                //epwnymo = row["EPWNYMO"].ToString();
+                //onoma = row["ONOMA"].ToString();
+                AM = row["AM"].ToString();
                 LoadAdeies();
             };
 
@@ -459,17 +491,11 @@ ORDER BY EPWNYMO ASC, ONOMA ASC, PATRWNYMO ASC";
             buttonCancel.Enabled = dirty;
         }
 
-        private void bsEmployees_PositionChanged(object sender, EventArgs e)
-        {
-            if (bsEmployees.Current == null) return;
-            DataRowView row = (DataRowView)bsEmployees.Current;
-            AM = Convert.ToInt32(row["AM"]);
-            LoadAdeies();
-        }
+        
         
         private void LoadKladoi()
         {
-            string queryString = @"SELECT id, KLADOS, PERIGRAGH FROM KLADOS";
+            string queryString = @"SELECT id, KLADOS, PERIGRAFH FROM KLADOS ORDER BY id ASC";
 
 
             // Δημιουργία Adapter και DataTable
@@ -489,12 +515,12 @@ ORDER BY EPWNYMO ASC, ONOMA ASC, PATRWNYMO ASC";
         }
         private void LoadAdeies()
         {
-            if (AM == 0) return;
+            if (AM == null) return;
 
             // Fill the DataTable for current AM
             adeiesTable = new DataTable();
-            string query = "SELECT * FROM adeies WHERE AM = @AM";
-
+            string query = "SELECT * FROM adeies WHERE AM = @AM ORDER BY aa DESC";
+            //ORDER BY aa DESC
             adeiesAdapter = new MySqlDataAdapter(query, conn);
             adeiesAdapter.SelectCommand.Parameters.AddWithValue("@AM", AM);
             adeiesAdapter.Fill(adeiesTable);
@@ -580,13 +606,11 @@ ORDER BY EPWNYMO ASC, ONOMA ASC, PATRWNYMO ASC";
             }
                    
         }
-
         private void btnReport_Click(object sender, EventArgs e)
         {
             ReportForm frm = new ReportForm(adeiesTable);
             frm.ShowDialog();
         }
-
         private void buttonChangeAM_Click(object sender, EventArgs e)
         {
             using (InputAMDialog dlg = new InputAMDialog())
@@ -619,10 +643,9 @@ ORDER BY EPWNYMO ASC, ONOMA ASC, PATRWNYMO ASC";
             LoadStoixeia();
             LoadAdeies();
         }
-
         private bool EmployeeExists(int am)
         {
-            string connectionString = "server=localhost;user=root;database=movedb;port=3306;password=root;CHARSET=greek;";
+            string connectionString = "server=KT-484054;user=root;database=movedb;port=3306;password=root;CHARSET=greek;";
 
             using (MySqlConnection con = new MySqlConnection(connectionString))
             {
@@ -640,7 +663,6 @@ ORDER BY EPWNYMO ASC, ONOMA ASC, PATRWNYMO ASC";
                 }
             }
         }
-
         private void UpdateEmployeeAM(int oldAM, int newAM)
         {
             using (MySqlConnection con = new MySqlConnection(connStr))
@@ -687,7 +709,6 @@ ORDER BY EPWNYMO ASC, ONOMA ASC, PATRWNYMO ASC";
                 }
             }
         }
-
         private void buttonAddNewEmployee_Click(object sender, EventArgs e)
         {
             //MessageBox.Show("ΜΠΛΑ ΜΠΛΑ");
@@ -715,7 +736,6 @@ ORDER BY EPWNYMO ASC, ONOMA ASC, PATRWNYMO ASC";
                 }
             }
         }
-
         private void buttonCancel_Click(object sender, EventArgs e)
         {
             // 1️⃣ Τερματίζουμε τυχόν pending edits σε BindingSources
@@ -734,7 +754,6 @@ ORDER BY EPWNYMO ASC, ONOMA ASC, PATRWNYMO ASC";
             // 4️⃣ Ενημέρωση UI
             UpdateDirtyUI();
         }
-
         private void textBox1_TextChanged(object sender, EventArgs e)
         {
             if (!int.TryParse(textBox1.Text, out int am))
@@ -745,7 +764,6 @@ ORDER BY EPWNYMO ASC, ONOMA ASC, PATRWNYMO ASC";
             if (pos >= 0)
                 bsEmployees.Position = pos;
         }
-
         private void tabPage3_Leave(object sender, EventArgs e)
         {
             try
@@ -763,7 +781,6 @@ ORDER BY EPWNYMO ASC, ONOMA ASC, PATRWNYMO ASC";
                 MessageBox.Show("Failed to save changes: " + ex.Message);
             }
         }
-
         private void tabPage2_Leave(object sender, EventArgs e)
         {
             try
@@ -773,7 +790,7 @@ ORDER BY EPWNYMO ASC, ONOMA ASC, PATRWNYMO ASC";
                 if (kwdikoiAdeiwnTable.GetChanges() != null)
                 {
                     // Finish editing current row
-                    MessageBox.Show(kwdikoiAdeiwnAdapter.UpdateCommand.CommandText);
+                    //MessageBox.Show(kwdikoiAdeiwnAdapter.UpdateCommand.CommandText);
                     kwdikoiAdeiwnAdapter.Update(kwdikoiAdeiwnTable);    // Save changes to DB
                 }
             }
@@ -797,7 +814,6 @@ ORDER BY EPWNYMO ASC, ONOMA ASC, PATRWNYMO ASC";
                 MessageBox.Show("Failed to save changes: " + ex.Message);
             }
         }
-
         private void radioButton1_CheckedChanged_1(object sender, EventArgs e)
         {
             if (radioButton1.Checked)
@@ -809,7 +825,6 @@ ORDER BY EPWNYMO ASC, ONOMA ASC, PATRWNYMO ASC";
             }
                 
         }
-
         private void radioButton2_CheckedChanged_1(object sender, EventArgs e)
         {
             //MessageBox.Show(dataGridView2.Visible.ToString());
@@ -822,13 +837,11 @@ ORDER BY EPWNYMO ASC, ONOMA ASC, PATRWNYMO ASC";
             }
                 
         }
-
         private void buttonKwdikoiAdeiwnReport_Click(object sender, EventArgs e)
         {
             ReportForm2 frm = new ReportForm2(kwdikoiAdeiwnTable);
             frm.ShowDialog();
         }
-
         private void buttonTransferToWord_Click(object sender, EventArgs e)
         {
             
@@ -836,40 +849,53 @@ ORDER BY EPWNYMO ASC, ONOMA ASC, PATRWNYMO ASC";
             {
                 // Attach to running Word instance
                 _wordApp = (Word.Application)Marshal.GetActiveObject("Word.Application");
-                _createdWordApp = true;
+                _createdWordApp = false;
             }
             catch
             {
                 // If Word is not running, start a new one
                 _wordApp = new Word.Application();
                 _wordApp.Visible = true;
-                _createdWordApp = false;
+                _createdWordApp = true;
             }
-            
-            _wordApp.DocumentBeforeClose += WordApp_DocumentBeforeClose;
+
+            if (_wordApp != null)
+            {
+                _wordApp.DocumentBeforeClose -= WordApp_DocumentBeforeClose;
+                _wordApp.DocumentBeforeClose += WordApp_DocumentBeforeClose;
+            }
 
 
             // Add document to the existing Word session
             _wordDoc = _wordApp.Documents.Add();
             _wordDoc.PageSetup.LeftMargin = 50;
             _wordDoc.PageSetup.RightMargin = 50;
-            _wordDoc.PageSetup.TopMargin = _wordApp.CentimetersToPoints(0.9f);
-            _wordDoc.PageSetup.BottomMargin = _wordApp.CentimetersToPoints(0.9f);
+            _wordDoc.PageSetup.TopMargin = _wordApp.CentimetersToPoints(0.2f);
+            _wordDoc.PageSetup.BottomMargin = _wordApp.CentimetersToPoints(0.2f);
             
             DataRowView row = (DataRowView)bsEmployees.Current;
             
             CreateLogo(_wordDoc, titlosTable.Rows[0], adeiesTable.Rows[adeiesRowSelected], _username, row["TYPOS_YPAL"].ToString());
-            CreateThemaAndNomous(_wordDoc, (int)adeiesTable.Rows[adeiesRowSelected]["LEAVE_NO"], kwdikoiAdeiwnTable, row["sex"].ToString());
+            CreateThemaAndNomous(_wordDoc, adeiesTable.Rows[adeiesRowSelected],(int)adeiesTable.Rows[adeiesRowSelected]["LEAVE_NO"], kwdikoiAdeiwnTable, row["TYPOS_YPAL"].ToString(), (bool)row["SEX"]);
             CreateXorigisi(_wordDoc, adeiesTable.Rows[adeiesRowSelected], kwdikoiAdeiwnTable, row);
             CreateYpografi(_wordDoc, titlosTable.Rows[0], row["TYPOS_YPAL"].ToString());
 
-            _wordDoc.SaveAs2(@"C:\Users\chatz\temp\"+ row["EPWNYMO"].ToString() + " " + row["ONOMA"].ToString() + " " + new Random().Next(10000, 100000)+".docx");
-                        
+            try
+            {
+                _wordDoc.SaveAs(@"C:\Users\user\Desktop\SOS\" + row["EPWNYMO"].ToString() + " " + row["ONOMA"].ToString() + " " + new Random().Next(10000, 100000) + ".docx");
+                  // _wordDoc.SaveAs(@"C:\Users\temp\" + row["EPWNYMO"].ToString() + " " + row["ONOMA"].ToString() + " " + new Random().Next(10000, 100000) + ".docx");           
+                  //C:\Users\chatz\temp\
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error saving document: " + ex.Message);
+            }
+
         }
 
         private void WordApp_DocumentBeforeClose(Word.Document Doc, ref bool Cancel)
         {
-            if (Doc == _wordDoc)
+            if (Doc.FullName == _wordDoc.FullName)
             {
                 CleanupWord();
             }
@@ -907,7 +933,87 @@ ORDER BY EPWNYMO ASC, ONOMA ASC, PATRWNYMO ASC";
         {
             DataRow[] rows = kwdikoiAdeiwnTable.Select("KWDIKOS_ADEIAS =" + adeiesTable.Rows[adeiesRowSelected]["LEAVE_NO"].ToString());
             String lektiko = (String)rows[0]["LEKTIKO"];
+            String hmerwn="";
+            String ews = "";
+            String apo = "";
+            String child_birth_date = "";
+            String AAA_salary_start_date = "";
+            String AAA_salary_end_date = "";
             
+
+            if (!dr_adeies.IsNull("EWS"))
+            {
+                ews = (String)dr_adeies["EWS"];
+                DateTime dt = DateTime.Parse(ews);
+                ews = dt.ToString("d/M/yyyy");
+            }
+
+            if (!dr_adeies.IsNull("APO"))
+            {
+                apo = (String)dr_adeies["APO"];
+                DateTime dt = DateTime.Parse(apo);
+                apo = dt.ToString("d/M/yyyy");
+            }
+            
+
+            if (!dr_adeies.IsNull("child_birth_date"))
+            {
+                child_birth_date = (String)dr_adeies["child_birth_date"];
+                DateTime dt = DateTime.Parse(child_birth_date);
+                child_birth_date = dt.ToString("d/M/yyyy");
+            }
+
+            
+            if (!dr_adeies.IsNull("AAA_salary_start_date"))
+            {
+                AAA_salary_start_date = (String)dr_adeies["AAA_salary_start_date"];
+                DateTime dt = DateTime.Parse(AAA_salary_start_date);
+                AAA_salary_start_date = dt.ToString("d/M/yyyy");
+            }
+
+            if (!dr_adeies.IsNull("AAA_salary_end_date"))
+            {
+                AAA_salary_end_date = (String)dr_adeies["AAA_salary_start_date"];
+                DateTime dt = DateTime.Parse(AAA_salary_end_date);
+                AAA_salary_end_date = dt.ToString("d/M/yyyy");
+            }
+
+
+            String klados = "";
+            if (dr_employee["KLADOS"] != DBNull.Value)
+            {
+                klados = (String)dr_employee["KLADOS"];
+            }
+
+
+
+            String epwnymo_ait = "";
+
+            if (dr_employee["EPWNYMO_AIT"] != DBNull.Value)
+            {
+                epwnymo_ait = (String)dr_employee["EPWNYMO_AIT"];
+            }
+
+            String onoma_ait = "";
+
+            if (dr_employee["ONOMA_AIT"] != DBNull.Value)
+            {
+                onoma_ait = (String)dr_employee["ONOMA_AIT"];
+            }
+
+            String sxoleio_poy_ypiretei = "";
+            if (dr_employee["SXOLEIO_POY_YPHRETEI"] != DBNull.Value)
+            {
+                sxoleio_poy_ypiretei = (String)dr_employee["SXOLEIO_POY_YPHRETEI"];
+            }
+
+            String sxoleio_oranikis = "";
+            
+            if (dr_employee["ORGANIKH_THESH"] != DBNull.Value)
+            {
+                sxoleio_oranikis = (String)dr_employee["ORGANIKH_THESH"];
+            }
+
             // Απόκτηση range στο τέλος του εγγράφου
             Word.Range endRange = doc.Content;
             endRange.Collapse(Word.WdCollapseDirection.wdCollapseEnd);
@@ -917,7 +1023,7 @@ ORDER BY EPWNYMO ASC, ONOMA ASC, PATRWNYMO ASC";
             String toy_ths = ((bool)dr_employee["sex"] == true) ? "του" : "της";
             String employeeType;
             String endiaferomen= ((bool)dr_employee["sex"] == true) ? "Ενδιαφερόμενο" : "Ενδιαφερόμενη";
-
+            
             if ((String)dr_employee["TYPOS_YPAL"]=="Διοικητικός")
             {
                 if(toy_ths=="του")
@@ -937,23 +1043,19 @@ ORDER BY EPWNYMO ASC, ONOMA ASC, PATRWNYMO ASC";
                     employeeType = "αναπληρώτρια εκπαιδευτικό";
 
             }
-            String hmerwn;
-
-            if ((int)dr_adeies["DAYS"] == 1)
+            
+            if (!dr_adeies.IsNull("DAYS") && (int)dr_adeies["DAYS"] == 1)
             {
-                hmerwn = "1 ημέρας, με πλήρεις αποδοχές, την " + ((DateTime)dr_adeies["APO"]).ToString("d-M-yyyy") + ".";
+                hmerwn = "1 ημέρας, με πλήρεις αποδοχές, την " + apo + ".";
             }
-            else
+            else if(!dr_adeies.IsNull("DAYS") && (int)dr_adeies["DAYS"] >= 1)
             {
-                String ews = "";
-                if (!dr_adeies.IsNull("EWS"))
-                    ews = ((DateTime)dr_adeies["EWS"]).ToString("d-M-yyyy");
-                else
-                    ews = "";
-
-
-                hmerwn = (int)dr_adeies["DAYS"] + " ημερών, με πλήρεις αποδοχές, από " + ((DateTime)dr_adeies["APO"]).ToString("d-M-yyyy") + " έως " + ews+ ".";
+                
+                hmerwn = (int)dr_adeies["DAYS"] + " ημερών, με πλήρεις αποδοχές, από " + apo + " έως " + ews+ ".";
             }
+            else if (dr_adeies.IsNull("DAYS")) 
+                hmerwn = " ημερών, με πλήρεις αποδοχές, από " + apo + " έως " + ews + ".";
+
             // Θέση του κειμένου
 
             endRange = doc.Content;
@@ -961,13 +1063,94 @@ ORDER BY EPWNYMO ASC, ONOMA ASC, PATRWNYMO ASC";
             endRange.InsertParagraphAfter();
             endRange.Collapse(Word.WdCollapseDirection.wdCollapseEnd);
             
-            endRange.Text="\nΧορηγούμε " + ston_sthn + " κ. " + dr_employee["EPWNYMO_AIT"] + " " + dr_employee["ONOMA_AIT"] + ",  " + employeeType + " κλάδου " + (String)dr_employee["KLADOS"] + ", ";
+            endRange.Text="\nΧορηγούμε " + ston_sthn + " κ. " + epwnymo_ait + " " + onoma_ait + ", " + employeeType + " κλάδου " + klados + ", ";
             if ( (String)dr_employee["TYPOS_YPAL"] == "Διοικητικός" || (String)dr_employee["TYPOS_YPAL"] == "Εκπαιδευτικός Μόνιμος")
             {
                 endRange.Text += "με Αριθμό Μητρώου " + AM;
             }
-            endRange.Text += " που υπηρετεί στο " + (String)dr_employee["SXOLEIO_POY_YPHRETEI"] + " " +
-                lektiko + " " + hmerwn;
+
+
+            if ((int)dr_adeies["LEAVE_NO"] == 21 || (int)dr_adeies["LEAVE_NO"] == 22 || (int)dr_adeies["LEAVE_NO"] == 34)
+            {
+                
+            endRange.Text += " που υπηρετεί στο " + sxoleio_poy_ypiretei + " " + lektiko;
+                if ((int)adeiesTable.Rows[adeiesRowSelected]["LEAVE_NO"] == 34)
+                {
+                    String lektiko_child_no = "";
+
+                    if (!dr_adeies.IsNull("child_no"))
+                    {
+                        switch ((int)dr_adeies["child_no"])
+                        {
+                            case 1:
+                                lektiko_child_no = "πρώτου";
+                                break;
+
+                            case 2:
+                                lektiko_child_no = "δεύτερου";
+                                break;
+
+                            case 3:
+                                lektiko_child_no = "τρίτου";
+                                break;
+                            case 4:
+                                lektiko_child_no = "τέταρτου";
+                                break;
+                            case 5:
+                                lektiko_child_no = "πέμπτου";
+                                break;
+                            case 6:
+                                lektiko_child_no = "έκτου";
+                                break;
+                            case 7:
+                                lektiko_child_no = "έβδομου";
+                                break;
+                            case 8:
+                                lektiko_child_no = "όγδοου";
+                                break;
+
+
+                            default:
+                                // code if no case matches
+                                break;
+                        }
+
+                        Word.Find find = endRange.Find;
+
+                        find.Text = "χωρίς αποδοχές για την ανατροφή τέκνου";
+                        find.Replacement.Text = "χωρίς αποδοχές για την ανατροφή του "+ lektiko_child_no + " τέκνου";
+
+                        object replaceAll = Word.WdReplace.wdReplaceAll;
+
+                        find.Execute(Replace: ref replaceAll);
+
+                    }
+                    endRange.Text += " (με ημερομηνία γέννησης " + child_birth_date + ")";
+                    
+
+                }
+                
+
+                if (dr_adeies.IsNull("DAYS"))
+                    hmerwn = " ημερών από " + ((String)dr_adeies["APO"]).ToString() + " έως " + ews + ".";
+                else
+                    hmerwn = " " + ((int)dr_adeies["DAYS"]) + " ημερών από " + ((String)dr_adeies["APO"]).ToString() + " έως " + ews + ".";
+                endRange.Text += hmerwn;
+
+                if ((String)dr_employee["TYPOS_YPAL"] == "Διοικητικός" || (String)dr_employee["TYPOS_YPAL"] == "Εκπαιδευτικός Μόνιμος")
+                {
+                    endRange.Text += "\nΟ εκκαθαριστής απόδοχών παρακαλείται να καταβάλει ποσό ίσο με τον ελάχιστο νομοθετημένο μισθό για το χρονικό διάστημα από " + AAA_salary_start_date + " έως " + AAA_salary_end_date;
+                }
+            }
+            else
+            {
+                endRange.Text += " που υπηρετεί στο " + sxoleio_poy_ypiretei + " " + lektiko + " " + hmerwn;
+            }
+
+            
+            ///// adeiesTable.Rows[adeiesRowSelected]["LEAVE_NO"].ToString()
+            
+            
             endRange.ParagraphFormat.Alignment = Word.WdParagraphAlignment.wdAlignParagraphJustify;
             endRange.Bold = 0;
             endRange.Font.Size = 12;
@@ -986,7 +1169,7 @@ ORDER BY EPWNYMO ASC, ONOMA ASC, PATRWNYMO ASC";
             if ((String)dr_employee["TYPOS_YPAL"] == "Διοικητικός" || (String)dr_employee["TYPOS_YPAL"] == "Εκπαιδευτικός Μόνιμος")
             {
 
-            endRange.InsertAfter("\n2. Σχολείο οργανικής θέσης: " + (String)dr_employee["ORGANIKH_THESH"] + "\n");
+            endRange.InsertAfter("\n2. Σχολείο οργανικής θέσης: " + sxoleio_oranikis + "\n");
             endRange.InsertAfter("3. Π.Μ.");
             endRange.Bold = 0;
             }
@@ -998,17 +1181,84 @@ ORDER BY EPWNYMO ASC, ONOMA ASC, PATRWNYMO ASC";
         }
 
 
-        private void CreateThemaAndNomous(Document doc, int absenceLeaveNo, DataTable kwdikoiAdeiwnTable, String sex)
+        private void CreateThemaAndNomous(Document doc, DataRow dr_adeies, int absenceLeaveNo, DataTable kwdikoiAdeiwnTable, String typos_ypal, bool sex)
         {
             DataRow[] rows = kwdikoiAdeiwnTable.Select("KWDIKOS_ADEIAS =" + absenceLeaveNo);
             String thema = (String)rows[0]["THEMA"];
             String lektiko=(String)rows[0]["LEKTIKO"];
+            String imerom_aitisi = "";
+            String HMER_TOKETOU = "";
+
+            /*String BEBAIWSH = "";
+            String FOREAS_BEBAIWSHS = "";*/
+
             List<string> nomoi = new List<string>();
             for (int i = 1; i < 11; i++)
             {
                 if (rows[0]["d" + i] != DBNull.Value)
                     nomoi.Add((String)rows[0]["d" + i]);
             }
+
+            //
+            if (!dr_adeies.IsNull("IMEROM_AITISI"))
+            {
+                imerom_aitisi = (String)dr_adeies["IMEROM_AITISI"];
+                DateTime dt = DateTime.Parse(imerom_aitisi);
+                imerom_aitisi = dt.ToString("d/M/yyyy");
+            }
+
+            if (!dr_adeies.IsNull("HMER_TOKETOU"))
+            {
+                HMER_TOKETOU = (String)dr_adeies["IMEROM_AITISI"];
+                DateTime dt = DateTime.Parse(HMER_TOKETOU);
+                HMER_TOKETOU = dt.ToString("d/M/yyyy");
+            }
+
+            String toy_ths_endiaferom = (sex == true) ? "του ενδιαφερόμενου" : "της ενδιαφερόμενης";
+            nomoi.Add("την από " + imerom_aitisi+ " αίτηση " + toy_ths_endiaferom);
+
+            if(absenceLeaveNo== 7){
+                nomoi.Add("το αρ. πρωτ. " + (String)dr_adeies["PROS_A_THMIA"] + " έγγραφο της υπηρεσίας μας προς την Α'θμια Υγειονομική επιτροπη");
+                nomoi.Add("το αρ. πρωτ. " + (String)dr_adeies["APO_A_THMIA"] + " έγγραφο της Α'θμιας Υγειονομικής επιτροπής προς την υπηρεσία μας");
+
+            }
+            if (absenceLeaveNo == 6)
+            {
+                nomoi.Add("το αρ. πρωτ. " + (String)dr_adeies["PROS_A_THMIA"] + " έγγραφο της υπηρεσίας μας προς την Α'θμια Υγειονομική επιτροπη-ΙΚΑ");
+                nomoi.Add("το αρ. πρωτ. " + (String)dr_adeies["APO_A_THMIA"] + " έγγραφο της Α'θμιας Υγειονομικής επιτροπής-ΙΚΑ προς την υπηρεσία μας");
+            }
+
+            if (absenceLeaveNo == 17)
+            {
+                //nomoi.Add("το αρ. πρωτ. " + (String)dr_adeies["PROS_A_THMIA"] + " έγγραφο της υπηρεσίας μας προς την Α'θμια Υγειονομική επιτροπη-ΙΚΑ");
+                //nomoi.Add("το αρ. πρωτ. " + (String)dr_adeies["APO_A_THMIA"] + " έγγραφο της Α'θμιας Υγειονομικής επιτροπής-ΙΚΑ προς την υπηρεσία μας");
+                if (!dr_adeies.IsNull("FOREAS_BEBAIWSHS") && !dr_adeies.IsNull("BEBAIWSH"))
+                {
+                    nomoi.Add("τη με αρ. πρωτ. " + (String)dr_adeies["BEBAIWSH"] + " βεβαίωση από το " + (String)dr_adeies["FOREAS_BEBAIWSHS"]);
+
+                }
+                else if(!dr_adeies.IsNull("FOREAS_BEBAIWSHS") && dr_adeies.IsNull("BEBAIWSH"))
+                {
+                    nomoi.Add("τη βεβαίωση από το " + (String)dr_adeies["FOREAS_BEBAIWSHS"]);
+                }
+            }
+
+            if (typos_ypal != "Διοικητικός" ) {
+                if (typos_ypal != "Εκπαιδευτικός Μόνιμος" && (absenceLeaveNo == 18 || absenceLeaveNo == 20) )
+                {
+                    nomoi.Add("τη συνημμένη απόφαση του ΕΦΚΑ στην οποία εμφανίζεται ως πιαθανή ημερομηνία τοκετού η " + HMER_TOKETOU);
+
+                }
+
+                nomoi.Add("Τη σύμφωνη γνώμη του Διευθυντή της Δ.Δ.Ε. Β' Αθήνας");
+            }
+            if (typos_ypal == "Διοικητικός")
+            {
+                nomoi.RemoveAll(item => item.Contains("171/2003"));
+                nomoi.Add("Τις διατάξεις του άρθρου 7 (ΦΕΚ 6895 τ. Β' 29/12/2022) \"Εκχώρηση αρμοδιότητητας και δικαιώματος τελικής υπογραφής στους Προϊσταμένους των Τμημάτων Γ' Προσωπικού των Διευθύνσεων Εκπαίδευσης\"");
+
+            }
+
 
             // Απόκτηση range στο τέλος του εγγράφου
             Word.Range endRange = doc.Content;
@@ -1032,11 +1282,11 @@ ORDER BY EPWNYMO ASC, ONOMA ASC, PATRWNYMO ASC";
             range.ListFormat.ApplyNumberDefault();
             range.ParagraphFormat.LeftIndent = 0;
             range.ParagraphFormat.LineSpacingRule = Word.WdLineSpacing.wdLineSpaceExactly;
-            range.ParagraphFormat.LineSpacing = 14; // points
+            range.ParagraphFormat.LineSpacing = 13; // points
 
             Word.Paragraph p = doc.Paragraphs.Add();
 
-            p.Range.Text = "\nΑΠΟΦΑΣΙΖΟΥΜΕ";
+            p.Range.Text = "ΑΠΟΦΑΣΙΖΟΥΜΕ";
             p.Range.ListFormat.RemoveNumbers();  // stop list
             p.Range.ParagraphFormat.Alignment = Word.WdParagraphAlignment.wdAlignParagraphCenter;
             p.Range.Font.Bold = 1;
@@ -1077,12 +1327,19 @@ ORDER BY EPWNYMO ASC, ONOMA ASC, PATRWNYMO ASC";
             r = img.Range;
             r.Collapse(Word.WdCollapseDirection.wdCollapseEnd);
             // add text AFTER image
-            r.InsertAfter("\n" + dr["t1"].ToString() + "\n" + dr["t2"].ToString() + "\n" + dr["t3"].ToString() + "\n" + dr["t4"].ToString() + "\n" + dr["t5"].ToString() + "\n" + dr["t6"].ToString() + "\n" + dr["t7"].ToString() + "\n" + dr["t8"].ToString() + "\n" + dr["t9"].ToString() + dr["t10"].ToString() + "\n" + dr["t11"].ToString());
+            r.InsertParagraphAfter();
+            if (dr["t11"].ToString()!="")
+                r.InsertAfter(dr["t1"].ToString() + "\n" + dr["t2"].ToString() + "\n" + dr["t3"].ToString() + "\n" + dr["t4"].ToString() + "\n" + dr["t5"].ToString() + "\n" + dr["t6"].ToString() + "\n" + dr["t7"].ToString() + "\n" + dr["t8"].ToString() + "\n" + dr["t9"].ToString() + dr["t10"].ToString() + "\n" + dr["t11"].ToString());
+            else
+                r.InsertAfter(dr["t1"].ToString() + "\n" + dr["t2"].ToString() + "\n" + dr["t3"].ToString() + "\n" + dr["t4"].ToString() + "\n" + dr["t5"].ToString() + "\n" + dr["t6"].ToString() + "\n" + dr["t7"].ToString() + "\n" + dr["t8"].ToString() + "\n" + dr["t9"].ToString() + dr["t10"].ToString() );
+
+
             r.Bold = 1;
+            r.ParagraphFormat.LineSpacing = 12;
             table.Cell(1, 1).Range.ParagraphFormat.Alignment = Word.WdParagraphAlignment.wdAlignParagraphCenter;
 
             // Vertical alignment (middle)
-            table.Cell(1, 1).VerticalAlignment = Word.WdCellVerticalAlignment.wdCellAlignVerticalCenter;
+            table.Cell(1, 1).VerticalAlignment = Word.WdCellVerticalAlignment.wdCellAlignVerticalTop;
             
             r = table.Cell(1, 2).Range;
            
@@ -1106,7 +1363,7 @@ ORDER BY EPWNYMO ASC, ONOMA ASC, PATRWNYMO ASC";
                 
                 r.InsertParagraphAfter();
 
-                r.InsertAfter("\t                      ΕΥΡΩΠΑΪΚΗ ΕΝΩΣΗ\r\tΕΥΡΩΠΑΪΚΟ ΚΟΙΝΩΝΙΚΟ ΤΑΜΕΙΟ + (ΕΚΤ+)");
+                r.InsertAfter("\t                      ΕΥΡΩΠΑΪΚΗ ΕΝΩΣΗ\r     ΕΥΡΩΠΑΪΚΟ ΚΟΙΝΩΝΙΚΟ ΤΑΜΕΙΟ + (ΕΚΤ+)");
                 // Move to new line
                 r.InsertParagraphAfter();
                 r.Collapse(Word.WdCollapseDirection.wdCollapseEnd);
@@ -1116,8 +1373,20 @@ ORDER BY EPWNYMO ASC, ONOMA ASC, PATRWNYMO ASC";
             }
             r.InsertParagraphAfter();
             r.InsertParagraphAfter();
-            r.InsertAfter("\t      "+dr["t25"].ToString() + ", " + ((DateTime)dr_adeies["DATE_PROTOCOL"]).ToString("d-M-yyyy") + "\n\t      " + dr["t26"].ToString() + " " + dr_adeies["AR_PROTOCOL"].ToString() );
-            r.InsertParagraphAfter();
+            
+            String date_protocol;
+            if (!dr_adeies.IsNull("DATE_PROTOCOL"))
+            {
+                date_protocol = (string)dr_adeies["DATE_PROTOCOL"];
+                DateTime dt = DateTime.Parse(date_protocol);
+                date_protocol= dt.ToString("d/M/yyyy");
+            }
+            else
+                date_protocol = "";
+            //date_protocol = ((DateTime)dr_adeies["DATE_PROTOCOL"]).ToString("d-M-yyyy");
+
+            r.InsertAfter("\t      "+dr["t25"].ToString() + ", " + date_protocol + "\n\t      " + dr["t26"].ToString() + " " + dr_adeies["AR_PROTOCOL"].ToString() );
+            //r.InsertParagraphAfter();
             
             //table.Cell(1, 2).Range.ParagraphFormat.Alignment = Word.WdParagraphAlignment.wdAlignParagraphCenter;
 
@@ -1138,6 +1407,14 @@ ORDER BY EPWNYMO ASC, ONOMA ASC, PATRWNYMO ASC";
 
             table.Cell(2, 1).Width = 0.33f * table.Cell(1, 1).Width; // αριστερό
             table.Cell(2, 2).Width = 0.9f * table.Cell(1, 1).Width; // δεξί
+
+            // Remove any spacing before the table
+            table.Range.ParagraphFormat.SpaceBefore = 0;
+            table.Range.ParagraphFormat.SpaceAfter = 0;
+
+
+            table.TopPadding = 0;
+            table.BottomPadding = 0;
 
             doc.Content.ParagraphFormat.SpaceAfter = 0;
             doc.Content.ParagraphFormat.SpaceBefore = 0;
@@ -1211,26 +1488,81 @@ ORDER BY EPWNYMO ASC, ONOMA ASC, PATRWNYMO ASC";
         }
 
 
-        private void dataGridView1_CellClick(object sender, DataGridViewCellEventArgs e)
-        {
-            // Ignore header clicks
-            if (e.RowIndex < 0)
-               return;
-            
-
-            if (e.ColumnIndex == -1)
-            {
-               buttonTransferToWord.Enabled = true;
-                adeiesRowSelected = e.RowIndex;
-            }
-                                        
-            else
-                buttonTransferToWord.Enabled = false;
-        }
-
         private void Form1_FormClosing(object sender, FormClosingEventArgs e)
         {
             CleanupWord();
+        }
+
+        private void dataGridView1_CellValidating(object sender, DataGridViewCellValidatingEventArgs e)
+        {
+            // Έλεγχος μόνο για τη συγκεκριμένη στήλη
+            if (dataGridView1.Columns[e.ColumnIndex].Name == "APO" || dataGridView1.Columns[e.ColumnIndex].Name == "EWS" || dataGridView1.Columns[e.ColumnIndex].Name == "DATE_PROTOCOL" || dataGridView1.Columns[e.ColumnIndex].Name == "IMEROM_AITISI" || dataGridView1.Columns[e.ColumnIndex].Name == "HMER_TOKETOU" || dataGridView1.Columns[e.ColumnIndex].Name == "child_birth_date" || dataGridView1.Columns[e.ColumnIndex].Name == "AAA_start_date" ||  dataGridView1.Columns[e.ColumnIndex].Name == "AAA_end_date" ||   dataGridView1.Columns[e.ColumnIndex].Name == "AAA_salary_start_date" ||   dataGridView1.Columns[e.ColumnIndex].Name == "AAA_salary_end_date" )
+            {
+                string input = e.FormattedValue?.ToString(); 
+
+                // Αν επιτρέπεις κενό
+                if (string.IsNullOrWhiteSpace(input))
+                    return;
+
+                // Έλεγχος αν είναι valid ημερομηνία
+                DateTime date;
+                if (!DateTime.TryParse(input, out date))
+                {
+                    dataGridView1.Rows[e.RowIndex].ErrorText = "Μη έγκυρη ημερομηνία";
+                    e.Cancel = true; // ⛔ μπλοκάρει την έξοδο από το cell
+                }
+                else
+                {
+                    dataGridView1.Rows[e.RowIndex].ErrorText = "";
+                }
+            }
+
+            if (dataGridView1.Columns[e.ColumnIndex].Name == "LEAVE_NO")
+            {
+                string input = e.FormattedValue?.ToString();
+                //Step 1: must be integer
+                if (!int.TryParse(input, out int value))
+                {
+                    e.Cancel = true; // ⛔ μπλοκάρει την έξοδο από το cell
+                    dataGridView1.Rows[e.RowIndex].ErrorText = "Μη έγκυρος κωδικός άδειας";
+                    
+                }
+                //Step 2: must exist in kwdikoiAdeiwnTable
+
+                bool exists = kwdikoiAdeiwnTable.AsEnumerable().Any(r=> r.Field<int>("kwdikos_adeias")==value);
+                if (!exists)
+                {
+                    e.Cancel = true; // ⛔ μπλοκάρει την έξοδο από το cell
+                    dataGridView1.Rows[e.RowIndex].ErrorText = "Μη έγκυρος κωδικός άδειας";
+                }
+                
+            }
+
+        }
+
+        private void dataGridView1_CellMouseClick(object sender, DataGridViewCellMouseEventArgs e)
+        {
+            if (e.ColumnIndex == -1 && e.RowIndex >= 0)
+            {
+                adeiesRowSelected = e.RowIndex;
+                buttonTransferToWord.Enabled = true;
+            }
+        }
+
+        private void ResetSelection()
+        {
+            adeiesRowSelected = -1;
+            buttonTransferToWord.Enabled = false;
+
+            dataGridView1.ClearSelection();
+        }
+
+        private void dataGridView1_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
+        {
+            this.BeginInvoke(new Action(() =>
+            {
+                ResetSelection();
+            }));
         }
     }
 }

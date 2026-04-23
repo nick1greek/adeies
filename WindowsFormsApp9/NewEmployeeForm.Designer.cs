@@ -67,7 +67,8 @@
             // checkBox1
             // 
             this.checkBox1.AutoSize = true;
-            this.checkBox1.Location = new System.Drawing.Point(583, 112);
+            this.checkBox1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(161)));
+            this.checkBox1.Location = new System.Drawing.Point(710, 116);
             this.checkBox1.Name = "checkBox1";
             this.checkBox1.Size = new System.Drawing.Size(18, 17);
             this.checkBox1.TabIndex = 57;
@@ -76,137 +77,144 @@
             // label14
             // 
             this.label14.AutoSize = true;
-            this.label14.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.7F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))));
+            this.label14.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))));
             this.label14.ForeColor = System.Drawing.Color.RoyalBlue;
-            this.label14.Location = new System.Drawing.Point(494, 111);
+            this.label14.Location = new System.Drawing.Point(621, 115);
             this.label14.Name = "label14";
-            this.label14.Size = new System.Drawing.Size(58, 16);
+            this.label14.Size = new System.Drawing.Size(72, 20);
             this.label14.TabIndex = 56;
             this.label14.Text = "Άνδρας";
             // 
             // textBox12
             // 
-            this.textBox12.Location = new System.Drawing.Point(587, 71);
+            this.textBox12.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(161)));
+            this.textBox12.Location = new System.Drawing.Point(725, 75);
             this.textBox12.Name = "textBox12";
-            this.textBox12.Size = new System.Drawing.Size(107, 22);
+            this.textBox12.Size = new System.Drawing.Size(107, 26);
             this.textBox12.TabIndex = 55;
             // 
             // textBox13
             // 
-            this.textBox13.Location = new System.Drawing.Point(587, 46);
+            this.textBox13.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(161)));
+            this.textBox13.Location = new System.Drawing.Point(725, 46);
             this.textBox13.Name = "textBox13";
-            this.textBox13.Size = new System.Drawing.Size(107, 22);
+            this.textBox13.Size = new System.Drawing.Size(107, 26);
             this.textBox13.TabIndex = 54;
             // 
             // label12
             // 
             this.label12.AutoSize = true;
-            this.label12.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.7F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))));
+            this.label12.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))));
             this.label12.ForeColor = System.Drawing.Color.RoyalBlue;
-            this.label12.Location = new System.Drawing.Point(494, 74);
+            this.label12.Location = new System.Drawing.Point(629, 77);
             this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(53, 16);
+            this.label12.Size = new System.Drawing.Size(64, 20);
             this.label12.TabIndex = 53;
             this.label12.Text = "Κινητό";
             // 
             // label13
             // 
             this.label13.AutoSize = true;
-            this.label13.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.7F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))));
+            this.label13.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))));
             this.label13.ForeColor = System.Drawing.Color.RoyalBlue;
-            this.label13.Location = new System.Drawing.Point(494, 46);
+            this.label13.Location = new System.Drawing.Point(621, 46);
             this.label13.Name = "label13";
-            this.label13.Size = new System.Drawing.Size(78, 16);
+            this.label13.Size = new System.Drawing.Size(94, 20);
             this.label13.TabIndex = 52;
             this.label13.Text = "Τηλέφωνο";
             // 
             // textBox11
             // 
-            this.textBox11.Location = new System.Drawing.Point(209, 310);
+            this.textBox11.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(161)));
+            this.textBox11.Location = new System.Drawing.Point(244, 315);
             this.textBox11.Name = "textBox11";
-            this.textBox11.Size = new System.Drawing.Size(239, 22);
+            this.textBox11.Size = new System.Drawing.Size(239, 26);
             this.textBox11.TabIndex = 51;
             // 
             // label11
             // 
             this.label11.AutoSize = true;
-            this.label11.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.7F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))));
+            this.label11.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))));
             this.label11.ForeColor = System.Drawing.Color.RoyalBlue;
-            this.label11.Location = new System.Drawing.Point(27, 313);
+            this.label11.Location = new System.Drawing.Point(27, 319);
             this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(159, 16);
+            this.label11.Size = new System.Drawing.Size(192, 20);
             this.label11.TabIndex = 50;
             this.label11.Text = "Σχολείο που υπηρετεί";
             // 
             // textBox7
             // 
-            this.textBox7.Location = new System.Drawing.Point(209, 283);
+            this.textBox7.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(161)));
+            this.textBox7.Location = new System.Drawing.Point(244, 287);
             this.textBox7.Name = "textBox7";
-            this.textBox7.Size = new System.Drawing.Size(239, 22);
+            this.textBox7.Size = new System.Drawing.Size(239, 26);
             this.textBox7.TabIndex = 49;
             // 
             // textBox8
             // 
-            this.textBox8.Location = new System.Drawing.Point(209, 255);
+            this.textBox8.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(161)));
+            this.textBox8.Location = new System.Drawing.Point(244, 257);
             this.textBox8.Name = "textBox8";
-            this.textBox8.Size = new System.Drawing.Size(153, 22);
+            this.textBox8.Size = new System.Drawing.Size(153, 26);
             this.textBox8.TabIndex = 48;
             // 
             // textBox9
             // 
-            this.textBox9.Location = new System.Drawing.Point(209, 228);
+            this.textBox9.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(161)));
+            this.textBox9.Location = new System.Drawing.Point(244, 228);
             this.textBox9.Name = "textBox9";
-            this.textBox9.Size = new System.Drawing.Size(153, 22);
+            this.textBox9.Size = new System.Drawing.Size(153, 26);
             this.textBox9.TabIndex = 47;
             // 
             // textBox10
             // 
-            this.textBox10.Location = new System.Drawing.Point(209, 199);
+            this.textBox10.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(161)));
+            this.textBox10.Location = new System.Drawing.Point(244, 199);
             this.textBox10.Name = "textBox10";
-            this.textBox10.Size = new System.Drawing.Size(153, 22);
+            this.textBox10.Size = new System.Drawing.Size(153, 26);
             this.textBox10.TabIndex = 46;
             // 
             // label7
             // 
             this.label7.AutoSize = true;
-            this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.7F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))));
+            this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))));
             this.label7.ForeColor = System.Drawing.Color.RoyalBlue;
-            this.label7.Location = new System.Drawing.Point(27, 286);
+            this.label7.Location = new System.Drawing.Point(27, 290);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(111, 16);
+            this.label7.Size = new System.Drawing.Size(137, 20);
             this.label7.TabIndex = 45;
             this.label7.Text = "Οργανική Θέση";
             // 
             // label8
             // 
             this.label8.AutoSize = true;
-            this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.7F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))));
+            this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))));
             this.label8.ForeColor = System.Drawing.Color.RoyalBlue;
             this.label8.Location = new System.Drawing.Point(27, 231);
             this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(92, 16);
+            this.label8.Size = new System.Drawing.Size(115, 20);
             this.label8.TabIndex = 44;
             this.label8.Text = "Όνομα (Αιτ.)";
             // 
             // label9
             // 
             this.label9.AutoSize = true;
-            this.label9.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.7F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))));
+            this.label9.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))));
             this.label9.ForeColor = System.Drawing.Color.RoyalBlue;
-            this.label9.Location = new System.Drawing.Point(27, 258);
+            this.label9.Location = new System.Drawing.Point(27, 260);
             this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(58, 16);
+            this.label9.Size = new System.Drawing.Size(70, 20);
             this.label9.TabIndex = 43;
             this.label9.Text = "Κλάδος";
             // 
             // label10
             // 
             this.label10.AutoSize = true;
-            this.label10.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.7F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))));
+            this.label10.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))));
             this.label10.ForeColor = System.Drawing.Color.RoyalBlue;
             this.label10.Location = new System.Drawing.Point(27, 203);
             this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(108, 16);
+            this.label10.Size = new System.Drawing.Size(134, 20);
             this.label10.TabIndex = 42;
             this.label10.Text = "Επώνυμο (Αιτ.)";
             // 
@@ -256,100 +264,106 @@
             // 
             // textBox6
             // 
-            this.textBox6.Location = new System.Drawing.Point(176, 160);
+            this.textBox6.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(161)));
+            this.textBox6.Location = new System.Drawing.Point(244, 166);
             this.textBox6.Name = "textBox6";
-            this.textBox6.Size = new System.Drawing.Size(153, 22);
+            this.textBox6.Size = new System.Drawing.Size(153, 26);
             this.textBox6.TabIndex = 67;
             // 
             // textBox5
             // 
-            this.textBox5.Location = new System.Drawing.Point(176, 132);
+            this.textBox5.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(161)));
+            this.textBox5.Location = new System.Drawing.Point(244, 134);
             this.textBox5.Name = "textBox5";
-            this.textBox5.Size = new System.Drawing.Size(153, 22);
+            this.textBox5.Size = new System.Drawing.Size(153, 26);
             this.textBox5.TabIndex = 66;
             // 
             // textBox4
             // 
-            this.textBox4.Location = new System.Drawing.Point(176, 105);
+            this.textBox4.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(161)));
+            this.textBox4.Location = new System.Drawing.Point(244, 105);
             this.textBox4.Name = "textBox4";
-            this.textBox4.Size = new System.Drawing.Size(153, 22);
+            this.textBox4.Size = new System.Drawing.Size(153, 26);
             this.textBox4.TabIndex = 65;
             // 
             // textBox3
             // 
-            this.textBox3.Location = new System.Drawing.Point(176, 76);
+            this.textBox3.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(161)));
+            this.textBox3.Location = new System.Drawing.Point(246, 74);
             this.textBox3.Name = "textBox3";
-            this.textBox3.Size = new System.Drawing.Size(153, 22);
+            this.textBox3.Size = new System.Drawing.Size(153, 26);
             this.textBox3.TabIndex = 64;
             // 
             // textBox2
             // 
-            this.textBox2.Location = new System.Drawing.Point(176, 48);
+            this.textBox2.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(161)));
+            this.textBox2.Location = new System.Drawing.Point(246, 46);
             this.textBox2.Name = "textBox2";
-            this.textBox2.Size = new System.Drawing.Size(90, 22);
+            this.textBox2.Size = new System.Drawing.Size(90, 26);
             this.textBox2.TabIndex = 63;
             // 
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.7F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))));
+            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))));
             this.label1.ForeColor = System.Drawing.Color.RoyalBlue;
-            this.label1.Location = new System.Drawing.Point(27, 163);
+            this.label1.Location = new System.Drawing.Point(27, 169);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(86, 16);
+            this.label1.Size = new System.Drawing.Size(105, 20);
             this.label1.TabIndex = 62;
             this.label1.Text = "Μητρώνυμο";
             // 
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.7F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))));
+            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))));
             this.label2.ForeColor = System.Drawing.Color.RoyalBlue;
             this.label2.Location = new System.Drawing.Point(27, 108);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(52, 16);
+            this.label2.Size = new System.Drawing.Size(64, 20);
             this.label2.TabIndex = 61;
             this.label2.Text = "Όνομα";
             // 
             // label15
             // 
             this.label15.AutoSize = true;
-            this.label15.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.7F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))));
+            this.label15.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))));
             this.label15.ForeColor = System.Drawing.Color.RoyalBlue;
-            this.label15.Location = new System.Drawing.Point(27, 135);
+            this.label15.Location = new System.Drawing.Point(27, 137);
             this.label15.Name = "label15";
-            this.label15.Size = new System.Drawing.Size(85, 16);
+            this.label15.Size = new System.Drawing.Size(103, 20);
             this.label15.TabIndex = 60;
             this.label15.Text = "Πατρώνυμο";
             // 
             // label16
             // 
             this.label16.AutoSize = true;
-            this.label16.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.7F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))));
+            this.label16.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))));
             this.label16.ForeColor = System.Drawing.Color.RoyalBlue;
             this.label16.Location = new System.Drawing.Point(27, 80);
             this.label16.Name = "label16";
-            this.label16.Size = new System.Drawing.Size(68, 16);
+            this.label16.Size = new System.Drawing.Size(83, 20);
             this.label16.TabIndex = 59;
             this.label16.Text = "Επώνυμο";
             // 
             // label17
             // 
             this.label17.AutoSize = true;
-            this.label17.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.7F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))));
+            this.label17.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))));
             this.label17.ForeColor = System.Drawing.Color.RoyalBlue;
             this.label17.Location = new System.Drawing.Point(27, 51);
             this.label17.Name = "label17";
-            this.label17.Size = new System.Drawing.Size(130, 16);
+            this.label17.Size = new System.Drawing.Size(159, 20);
             this.label17.TabIndex = 58;
             this.label17.Text = "Αριθμός Μητρώου";
             // 
             // buttonCancel
             // 
             this.buttonCancel.BackColor = System.Drawing.Color.Silver;
-            this.buttonCancel.Location = new System.Drawing.Point(583, 263);
+            this.buttonCancel.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(161)));
+            this.buttonCancel.Location = new System.Drawing.Point(683, 263);
             this.buttonCancel.Name = "buttonCancel";
-            this.buttonCancel.Size = new System.Drawing.Size(89, 52);
+            this.buttonCancel.Size = new System.Drawing.Size(116, 58);
             this.buttonCancel.TabIndex = 69;
             this.buttonCancel.Text = "ΑΚΥΡΩΣΗ";
             this.buttonCancel.UseVisualStyleBackColor = false;
@@ -357,9 +371,10 @@
             // buttonOK
             // 
             this.buttonOK.BackColor = System.Drawing.Color.Silver;
-            this.buttonOK.Location = new System.Drawing.Point(583, 195);
+            this.buttonOK.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(161)));
+            this.buttonOK.Location = new System.Drawing.Point(683, 195);
             this.buttonOK.Name = "buttonOK";
-            this.buttonOK.Size = new System.Drawing.Size(89, 52);
+            this.buttonOK.Size = new System.Drawing.Size(101, 58);
             this.buttonOK.TabIndex = 68;
             this.buttonOK.Text = "OK";
             this.buttonOK.UseVisualStyleBackColor = false;
@@ -368,29 +383,29 @@
             // label33
             // 
             this.label33.AutoSize = true;
-            this.label33.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(161)));
+            this.label33.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(161)));
             this.label33.ForeColor = System.Drawing.Color.RoyalBlue;
             this.label33.Location = new System.Drawing.Point(28, 23);
             this.label33.Name = "label33";
-            this.label33.Size = new System.Drawing.Size(138, 16);
+            this.label33.Size = new System.Drawing.Size(160, 20);
             this.label33.TabIndex = 71;
             this.label33.Text = "Τύπος Υπαλλήλου:";
             // 
             // EmployeeTypeComboBox
             // 
             this.EmployeeTypeComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.EmployeeTypeComboBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.3F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(161)));
+            this.EmployeeTypeComboBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(161)));
             this.EmployeeTypeComboBox.FormattingEnabled = true;
-            this.EmployeeTypeComboBox.Location = new System.Drawing.Point(177, 17);
+            this.EmployeeTypeComboBox.Location = new System.Drawing.Point(244, 15);
             this.EmployeeTypeComboBox.Name = "EmployeeTypeComboBox";
-            this.EmployeeTypeComboBox.Size = new System.Drawing.Size(250, 25);
+            this.EmployeeTypeComboBox.Size = new System.Drawing.Size(375, 28);
             this.EmployeeTypeComboBox.TabIndex = 70;
             // 
             // NewEmployeeForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(707, 381);
+            this.ClientSize = new System.Drawing.Size(885, 381);
             this.Controls.Add(this.label33);
             this.Controls.Add(this.EmployeeTypeComboBox);
             this.Controls.Add(this.buttonCancel);

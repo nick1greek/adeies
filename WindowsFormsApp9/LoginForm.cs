@@ -26,6 +26,7 @@ namespace WindowsFormsApp9
 
             // Show main form **non-modally** and close the current form
             main.Show();
+            main.FormClosed += (s, ev) => this.Close(); // close login form when main closes
             this.Hide();
         }
     }
