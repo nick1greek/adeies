@@ -61,7 +61,7 @@
             this.buttonOK.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(161)));
             this.buttonOK.Location = new System.Drawing.Point(305, 12);
             this.buttonOK.Name = "buttonOK";
-            this.buttonOK.Size = new System.Drawing.Size(101, 58);
+            this.buttonOK.Size = new System.Drawing.Size(115, 58);
             this.buttonOK.TabIndex = 2;
             this.buttonOK.Text = "OK";
             this.buttonOK.UseVisualStyleBackColor = false;
@@ -72,7 +72,7 @@
             this.buttonCancel.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(161)));
             this.buttonCancel.Location = new System.Drawing.Point(305, 80);
             this.buttonCancel.Name = "buttonCancel";
-            this.buttonCancel.Size = new System.Drawing.Size(101, 58);
+            this.buttonCancel.Size = new System.Drawing.Size(115, 58);
             this.buttonCancel.TabIndex = 3;
             this.buttonCancel.Text = "ΑΚΥΡΩΣΗ";
             this.buttonCancel.UseVisualStyleBackColor = false;
@@ -101,7 +101,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.Gainsboro;
-            this.ClientSize = new System.Drawing.Size(450, 166);
+            this.ClientSize = new System.Drawing.Size(486, 166);
             this.Controls.Add(this.textBox2);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.buttonCancel);

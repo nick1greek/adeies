@@ -4,6 +4,7 @@ using Microsoft.Reporting.WinForms;
 using Microsoft.ReportingServices.ReportProcessing.ReportObjectModel;
 using MySql.Data.MySqlClient;
 using Mysqlx.Crud;
+using MySqlX.XDevAPI.Relational;
 using Org.BouncyCastle.Asn1.Cmp;
 using Org.BouncyCastle.Asn1.Cms;
 using System;
@@ -45,8 +46,13 @@ namespace WindowsFormsApp9
         DataTable stoixeiaTable;
         MySqlDataAdapter stoixeiaAdapter;
 
+        DataRowView dr;
+
         DataTable kwdikoiAdeiwnTable;
         MySqlDataAdapter kwdikoiAdeiwnAdapter;
+
+        DataTable SchoolsTable;
+        MySqlDataAdapter SchoolsAdapter;
 
         String AM;
         int adeiesRowSelected;
@@ -81,14 +87,15 @@ namespace WindowsFormsApp9
             textBox5.Tag = "PATRWNYMO";
             textBox6.Tag = "MHTRWNYMO";
             textBox7.Tag = "ORGANIKH_THESH";
+            comboBoxThesisYpiretisis.Tag = "SXOLEIO_POY_YPHRETEI";
             textBox8.Tag = "KLADOS";
             textBox9.Tag = "ONOMA_AIT";
             textBox10.Tag = "EPWNYMO_AIT";
-            textBox11.Tag = "SXOLEIO_POY_YPHRETEI";
+            //textBox11.Tag = "SXOLEIO_POY_YPHRETEI";
             textBox12.Tag = "KINHTO";
             textBox13.Tag = "THLEFWNO";
-            connStr ="server=KT-484054;user=root;database=movedb;port=3306;password=root;CHARSET=greek";
-            //connStr = "server=localhost;user=root;database=movedb;port=3306;password=root;CHARSET=greek";
+            //connStr ="server=KT-484054;user=root;database=movedb;port=3306;password=root;CHARSET=greek";
+            connStr = "server=localhost;user=root;database=movedb;port=3306;password=root;CHARSET=greek";
             conn = new MySql.Data.MySqlClient.MySqlConnection(connStr);
             try
             {
@@ -348,6 +355,10 @@ SELECT *
 FROM stoixeia
 ORDER BY EPWNYMO ASC, ONOMA ASC, PATRWNYMO ASC";
 
+            string queryString2 = @"
+SELECT school FROM schools ORDER BY school ASC";
+
+
             // Δημιουργία Adapter και DataTable
             stoixeiaAdapter = new MySqlDataAdapter(queryString, conn);
             stoixeiaAdapter.MissingSchemaAction = MissingSchemaAction.AddWithKey;
@@ -355,6 +366,11 @@ ORDER BY EPWNYMO ASC, ONOMA ASC, PATRWNYMO ASC";
             stoixeiaTable = new DataTable();
             stoixeiaAdapter.Fill(stoixeiaTable);
 
+            SchoolsTable=new DataTable();
+            MySqlDataAdapter SchoolsAdapter= new MySqlDataAdapter(queryString2, conn);
+            SchoolsAdapter.Fill(SchoolsTable);
+
+            
             // Computed column για display
             if (!stoixeiaTable.Columns.Contains("FullName"))
             {
@@ -400,8 +416,30 @@ ORDER BY EPWNYMO ASC, ONOMA ASC, PATRWNYMO ASC";
             // EmployeeTypeComboBox
             // ================================
             EmployeeTypeComboBox.DataSource = new string[] { "Διοικητικός", "Εκπαιδευτικός Μόνιμος", "Αναπληρωτής Τακτικού", "Αναπληρωτής ΕΣΠΑ Π.Ε.Π. ΑΤΤΙΚΗ", "Αναπληρωτής ΕΣΠΑ ΚΟΙΝΩΝΙΚΗ ΣΥΝΟΧΗ" };
+            EmployeeTypeComboBox.DataBindings.Clear();
             EmployeeTypeComboBox.DataBindings.Add("Text", bsEmployees, "TYPOS_YPAL", true, DataSourceUpdateMode.OnPropertyChanged);
+            EmployeeTypeComboBox.SelectedIndexChanged -= EmployeeTypeComboBox_SelectedIndexChanged;
             EmployeeTypeComboBox.SelectedIndexChanged += EmployeeTypeComboBox_SelectedIndexChanged;
+
+            // ==================================
+            // comboBoxThesisYpiretisis
+            // ==================================
+            string SXOLEIO_POY_YPHRETEI = ((DataRowView)bsEmployees.Current)["SXOLEIO_POY_YPHRETEI"]?.ToString();
+            bool exists = SchoolsTable.AsEnumerable()
+    .Any(r => r["school"].ToString() == SXOLEIO_POY_YPHRETEI);
+
+            if (!string.IsNullOrEmpty(SXOLEIO_POY_YPHRETEI) && !exists)
+            {
+                SchoolsTable.Rows.Add(SXOLEIO_POY_YPHRETEI);
+            }
+            comboBoxThesisYpiretisis.DataSource = SchoolsTable;
+            comboBoxThesisYpiretisis.DisplayMember = "school";
+            //comboBoxThesisYpiretisis.ValueMember = "school"; // since you're storing the string itself
+            comboBoxThesisYpiretisis.DropDownStyle = ComboBoxStyle.DropDown;
+            comboBoxThesisYpiretisis.DataBindings.Clear();
+            comboBoxThesisYpiretisis.DataBindings.Add("Text", bsEmployees, "SXOLEIO_POY_YPHRETEI", true, DataSourceUpdateMode.OnPropertyChanged);
+            comboBoxThesisYpiretisis.SelectedIndexChanged -= comboBoxThesisYpiretisis_SelectedIndexChanged;
+            comboBoxThesisYpiretisis.SelectedIndexChanged += comboBoxThesisYpiretisis_SelectedIndexChanged;
 
             // Αναδρομική binding για όλα τα TextBoxes/CheckBoxes με Tag
             BindTextBoxesAndCheckBoxes(this.tabPage1);
@@ -418,27 +456,50 @@ ORDER BY EPWNYMO ASC, ONOMA ASC, PATRWNYMO ASC";
             // ================================
             // ComboBox PositionChanged
             // ================================
-            bsEmployees.PositionChanged += (s, e) =>
-            {
-                if (bsEmployees.Current == null) return;
-                DataRowView row = (DataRowView)bsEmployees.Current;
-                //epwnymo = row["EPWNYMO"].ToString();
-                //onoma = row["ONOMA"].ToString();
-                AM = row["AM"].ToString();
-                LoadAdeies();
-            };
+
+            bsEmployees.PositionChanged -= BsEmployees_PositionChanged;
+            bsEmployees.PositionChanged += BsEmployees_PositionChanged;
+            
 
             // ================================
             // Initial UI state
             // ================================
             UpdateDirtyUI();
             buttonTransferToWord.Enabled = false;
+            
+        }
+
+        void BsEmployees_PositionChanged(object sender, EventArgs e)
+        {
+            if (bsEmployees.Current == null) return;
+            DataRowView row = (DataRowView)bsEmployees.Current;
+            //epwnymo = row["EPWNYMO"].ToString();
+            //onoma = row["ONOMA"].ToString();
+            AM = row["AM"].ToString();
+            LoadAdeies();
+        }
+
+        private void LoadSpecificEmployee(String newAM)
+        {
+            //stoixeiaTable.AcceptChanges();
+            int index = bsEmployees.Find("AM", newAM);
+            if (index != -1)
+            {
+                bsEmployees.Position = index;
+            }
+                        
         }
 
         // Αναδρομική μέθοδος για binding και dirty tracking
         // Αναδρομική μέθοδος για binding και dirty tracking
 
         private void EmployeeTypeComboBox_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            bsEmployees.EndEdit();
+            UpdateDirtyUI();
+        }
+
+        private void comboBoxThesisYpiretisis_SelectedIndexChanged(object sender, EventArgs e)
         {
             bsEmployees.EndEdit();
             UpdateDirtyUI();
@@ -539,11 +600,14 @@ ORDER BY EPWNYMO ASC, ONOMA ASC, PATRWNYMO ASC";
             bsAdeies.DataSource = adeiesTable;
 
             // Bind to DataGridView only once
-            
+
             // Dirty tracking
             adeiesTable.RowChanged += (s, e) => UpdateDirtyUI();
             adeiesTable.RowDeleted += (s, e) => UpdateDirtyUI();
         }
+
+
+       
         private void buttonSave_Click(object sender, EventArgs e)
         {
                         
@@ -630,22 +694,52 @@ ORDER BY EPWNYMO ASC, ONOMA ASC, PATRWNYMO ASC";
                     if (EmployeeExists(oldAMInt)){
                         if (!EmployeeExists(newAMInt))
                         {
-                            //MessageBox.Show("Ο υπάλληλος με ΑΜ: " + dlg.UserInput1 + " πράγματι υπάρχει και ο " + dlg.UserInput2 + " δεν υπάρχει!");
-                            UpdateEmployeeAM(oldAMInt, newAMInt);
+                            DataRow foundRow;
+                            DataRow[] rows = stoixeiaTable.Select($"AM = '{dlg.UserInput1}'");
+                            
+                            foundRow = rows[0];
+                            foundRow["AM"] = dlg.UserInput2;
+                            
+                            
+
+                            UpdateEmployeeAM(oldAMInt, newAMInt); //saves only to db, not to datatable
+                            LoadStoixeia();
+                            
+
+                            LoadSpecificEmployee(dlg.UserInput2);
+                            MessageBox.Show("Η αλλαγή ολοκληρώθηκε.");
+
 
                         }
                         
                     }
 
+                    if (EmployeeExists(oldAMInt))
+                    {
+                        if (EmployeeExists(newAMInt))
+                        {
+                            MessageBox.Show("Υπάρχει ήδη υπάλληλος με ΑΜ: " + dlg.UserInput2 );
+                            //UpdateEmployeeAM(oldAMInt, newAMInt);
+
+                        }
+
+                    }
+
                     //MessageBox.Show("You entered: " + value);
                 }
             }
-            LoadStoixeia();
-            LoadAdeies();
+            //LoadStoixeia();
+            //LoadAdeies();
         }
+
+        private void LoadAdeiesForSpecificEmployee(string newAM)
+        {
+            
+        }
+
         private bool EmployeeExists(int am)
         {
-            string connectionString = "server=KT-484054;user=root;database=movedb;port=3306;password=root;CHARSET=greek;";
+            string connectionString = "server=localhost;user=root;database=movedb;port=3306;password=root;CHARSET=greek;";
 
             using (MySqlConnection con = new MySqlConnection(connectionString))
             {
@@ -708,6 +802,8 @@ ORDER BY EPWNYMO ASC, ONOMA ASC, PATRWNYMO ASC";
                     }
                 }
             }
+            
+
         }
         private void buttonAddNewEmployee_Click(object sender, EventArgs e)
         {
@@ -728,6 +824,7 @@ ORDER BY EPWNYMO ASC, ONOMA ASC, PATRWNYMO ASC";
                         //MessageBox.Show("Rows inserted: " + rowsAffected);
 
                         MessageBox.Show("Ο νέος υπάλληλος αποθηκεύτηκε");
+                        LoadSpecificEmployee(dlg.newAM);
                     }
                     catch (Exception ex)
                     {
@@ -882,9 +979,9 @@ ORDER BY EPWNYMO ASC, ONOMA ASC, PATRWNYMO ASC";
 
             try
             {
-                _wordDoc.SaveAs(@"C:\Users\user\Desktop\SOS\" + row["EPWNYMO"].ToString() + " " + row["ONOMA"].ToString() + " " + new Random().Next(10000, 100000) + ".docx");
-                  // _wordDoc.SaveAs(@"C:\Users\temp\" + row["EPWNYMO"].ToString() + " " + row["ONOMA"].ToString() + " " + new Random().Next(10000, 100000) + ".docx");           
-                  //C:\Users\chatz\temp\
+                //_wordDoc.SaveAs(@"C:\Users\user\Desktop\SOS\" + row["EPWNYMO"].ToString() + " " + row["ONOMA"].ToString() + " " + new Random().Next(10000, 100000) + ".docx");
+                //_wordDoc.SaveAs(@"C:\Users\temp\" + row["EPWNYMO"].ToString() + " " + row["ONOMA"].ToString() + " " + new Random().Next(10000, 100000) + ".docx");           
+                _wordDoc.SaveAs(@"C:\Users\chatz\temp\" + row["EPWNYMO"].ToString() + " " + row["ONOMA"].ToString() + " " + new Random().Next(10000, 100000) + ".docx");     
             }
             catch (Exception ex)
             {
@@ -1188,6 +1285,9 @@ ORDER BY EPWNYMO ASC, ONOMA ASC, PATRWNYMO ASC";
             String lektiko=(String)rows[0]["LEKTIKO"];
             String imerom_aitisi = "";
             String HMER_TOKETOU = "";
+            String pros_A_THMIA = "";
+            String apo_A_THMIA = "";
+
 
             /*String BEBAIWSH = "";
             String FOREAS_BEBAIWSHS = "";*/
@@ -1197,6 +1297,16 @@ ORDER BY EPWNYMO ASC, ONOMA ASC, PATRWNYMO ASC";
             {
                 if (rows[0]["d" + i] != DBNull.Value)
                     nomoi.Add((String)rows[0]["d" + i]);
+            }
+
+            if (!dr_adeies.IsNull("PROS_A_THMIA"))
+            {
+                pros_A_THMIA = (String)dr_adeies["PROS_A_THMIA"];             
+            }
+
+            if (!dr_adeies.IsNull("APO_A_THMIA"))
+            {
+                apo_A_THMIA = (String)dr_adeies["APO_A_THMIA"];
             }
 
             //
@@ -1255,7 +1365,7 @@ ORDER BY EPWNYMO ASC, ONOMA ASC, PATRWNYMO ASC";
             if (typos_ypal == "Διοικητικός")
             {
                 nomoi.RemoveAll(item => item.Contains("171/2003"));
-                nomoi.Add("Τις διατάξεις του άρθρου 7 (ΦΕΚ 6895 τ. Β' 29/12/2022) \"Εκχώρηση αρμοδιότητητας και δικαιώματος τελικής υπογραφής στους Προϊσταμένους των Τμημάτων Γ' Προσωπικού των Διευθύνσεων Εκπαίδευσης\"");
+                nomoi.Add("Τις διατάξεις του άρθρου 7 (ΦΕΚ 6895 τ. Β' 29/12/2022) \"Εκχώρηση αρμοδιότητας και δικαιώματος τελικής υπογραφής στους Προϊσταμένους των Τμημάτων Γ' Προσωπικού των Διευθύνσεων Εκπαίδευσης\"");
 
             }
 
@@ -1520,6 +1630,8 @@ ORDER BY EPWNYMO ASC, ONOMA ASC, PATRWNYMO ASC";
             if (dataGridView1.Columns[e.ColumnIndex].Name == "LEAVE_NO")
             {
                 string input = e.FormattedValue?.ToString();
+                if (string.IsNullOrWhiteSpace(input))
+                    return;
                 //Step 1: must be integer
                 if (!int.TryParse(input, out int value))
                 {
@@ -1546,6 +1658,7 @@ ORDER BY EPWNYMO ASC, ONOMA ASC, PATRWNYMO ASC";
             {
                 adeiesRowSelected = e.RowIndex;
                 buttonTransferToWord.Enabled = true;
+                
             }
         }
 
@@ -1564,5 +1677,12 @@ ORDER BY EPWNYMO ASC, ONOMA ASC, PATRWNYMO ASC";
                 ResetSelection();
             }));
         }
+
+        private void buttonDiagrafiAdeieas_Click(object sender, EventArgs e)
+        {
+            //adeiesTable.Rows[adeiesRowSelected]
+        }
+
+        
     }
 }

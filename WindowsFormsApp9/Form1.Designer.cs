@@ -40,6 +40,8 @@ namespace WindowsFormsApp9
             this.textBox1 = new System.Windows.Forms.TextBox();
             this.tabControl1 = new System.Windows.Forms.TabControl();
             this.tabPage1 = new System.Windows.Forms.TabPage();
+            this.textBox7 = new System.Windows.Forms.TextBox();
+            this.comboBoxThesisYpiretisis = new System.Windows.Forms.ComboBox();
             this.label33 = new System.Windows.Forms.Label();
             this.EmployeeTypeComboBox = new System.Windows.Forms.ComboBox();
             this.checkBox1 = new System.Windows.Forms.CheckBox();
@@ -48,9 +50,7 @@ namespace WindowsFormsApp9
             this.textBox13 = new System.Windows.Forms.TextBox();
             this.label12 = new System.Windows.Forms.Label();
             this.label13 = new System.Windows.Forms.Label();
-            this.textBox11 = new System.Windows.Forms.TextBox();
             this.label11 = new System.Windows.Forms.Label();
-            this.textBox7 = new System.Windows.Forms.TextBox();
             this.textBox8 = new System.Windows.Forms.TextBox();
             this.textBox9 = new System.Windows.Forms.TextBox();
             this.textBox10 = new System.Windows.Forms.TextBox();
@@ -196,11 +196,13 @@ namespace WindowsFormsApp9
             this.tabControl1.Location = new System.Drawing.Point(12, 12);
             this.tabControl1.Name = "tabControl1";
             this.tabControl1.SelectedIndex = 0;
-            this.tabControl1.Size = new System.Drawing.Size(1214, 763);
+            this.tabControl1.Size = new System.Drawing.Size(1264, 763);
             this.tabControl1.TabIndex = 2;
             // 
             // tabPage1
             // 
+            this.tabPage1.Controls.Add(this.textBox7);
+            this.tabPage1.Controls.Add(this.comboBoxThesisYpiretisis);
             this.tabPage1.Controls.Add(this.label33);
             this.tabPage1.Controls.Add(this.EmployeeTypeComboBox);
             this.tabPage1.Controls.Add(this.checkBox1);
@@ -209,9 +211,7 @@ namespace WindowsFormsApp9
             this.tabPage1.Controls.Add(this.textBox13);
             this.tabPage1.Controls.Add(this.label12);
             this.tabPage1.Controls.Add(this.label13);
-            this.tabPage1.Controls.Add(this.textBox11);
             this.tabPage1.Controls.Add(this.label11);
-            this.tabPage1.Controls.Add(this.textBox7);
             this.tabPage1.Controls.Add(this.textBox8);
             this.tabPage1.Controls.Add(this.textBox9);
             this.tabPage1.Controls.Add(this.textBox10);
@@ -237,10 +237,27 @@ namespace WindowsFormsApp9
             this.tabPage1.Location = new System.Drawing.Point(4, 25);
             this.tabPage1.Name = "tabPage1";
             this.tabPage1.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage1.Size = new System.Drawing.Size(1206, 734);
+            this.tabPage1.Size = new System.Drawing.Size(1256, 734);
             this.tabPage1.TabIndex = 0;
             this.tabPage1.Text = "Καρτέλα Εκπαιδευτικού";
             this.tabPage1.UseVisualStyleBackColor = true;
+            // 
+            // textBox7
+            // 
+            this.textBox7.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(161)));
+            this.textBox7.Location = new System.Drawing.Point(658, 222);
+            this.textBox7.Name = "textBox7";
+            this.textBox7.Size = new System.Drawing.Size(505, 26);
+            this.textBox7.TabIndex = 35;
+            // 
+            // comboBoxThesisYpiretisis
+            // 
+            this.comboBoxThesisYpiretisis.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
+            this.comboBoxThesisYpiretisis.FormattingEnabled = true;
+            this.comboBoxThesisYpiretisis.Location = new System.Drawing.Point(658, 255);
+            this.comboBoxThesisYpiretisis.Name = "comboBoxThesisYpiretisis";
+            this.comboBoxThesisYpiretisis.Size = new System.Drawing.Size(505, 28);
+            this.comboBoxThesisYpiretisis.TabIndex = 34;
             // 
             // label33
             // 
@@ -267,7 +284,7 @@ namespace WindowsFormsApp9
             // 
             this.checkBox1.AutoSize = true;
             this.checkBox1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(161)));
-            this.checkBox1.Location = new System.Drawing.Point(1051, 189);
+            this.checkBox1.Location = new System.Drawing.Point(1026, 189);
             this.checkBox1.Name = "checkBox1";
             this.checkBox1.Size = new System.Drawing.Size(18, 17);
             this.checkBox1.TabIndex = 31;
@@ -278,7 +295,7 @@ namespace WindowsFormsApp9
             this.label14.AutoSize = true;
             this.label14.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))));
             this.label14.ForeColor = System.Drawing.Color.RoyalBlue;
-            this.label14.Location = new System.Drawing.Point(934, 186);
+            this.label14.Location = new System.Drawing.Point(909, 186);
             this.label14.Name = "label14";
             this.label14.Size = new System.Drawing.Size(72, 20);
             this.label14.TabIndex = 30;
@@ -287,7 +304,7 @@ namespace WindowsFormsApp9
             // textBox12
             // 
             this.textBox12.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(161)));
-            this.textBox12.Location = new System.Drawing.Point(1051, 154);
+            this.textBox12.Location = new System.Drawing.Point(1026, 154);
             this.textBox12.Name = "textBox12";
             this.textBox12.Size = new System.Drawing.Size(113, 26);
             this.textBox12.TabIndex = 29;
@@ -295,7 +312,7 @@ namespace WindowsFormsApp9
             // textBox13
             // 
             this.textBox13.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(161)));
-            this.textBox13.Location = new System.Drawing.Point(1051, 124);
+            this.textBox13.Location = new System.Drawing.Point(1026, 124);
             this.textBox13.Name = "textBox13";
             this.textBox13.Size = new System.Drawing.Size(113, 26);
             this.textBox13.TabIndex = 28;
@@ -305,7 +322,7 @@ namespace WindowsFormsApp9
             this.label12.AutoSize = true;
             this.label12.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))));
             this.label12.ForeColor = System.Drawing.Color.RoyalBlue;
-            this.label12.Location = new System.Drawing.Point(934, 157);
+            this.label12.Location = new System.Drawing.Point(909, 157);
             this.label12.Name = "label12";
             this.label12.Size = new System.Drawing.Size(64, 20);
             this.label12.TabIndex = 27;
@@ -316,43 +333,27 @@ namespace WindowsFormsApp9
             this.label13.AutoSize = true;
             this.label13.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))));
             this.label13.ForeColor = System.Drawing.Color.RoyalBlue;
-            this.label13.Location = new System.Drawing.Point(934, 124);
+            this.label13.Location = new System.Drawing.Point(909, 124);
             this.label13.Name = "label13";
             this.label13.Size = new System.Drawing.Size(94, 20);
             this.label13.TabIndex = 26;
             this.label13.Text = "Τηλέφωνο";
-            // 
-            // textBox11
-            // 
-            this.textBox11.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(161)));
-            this.textBox11.Location = new System.Drawing.Point(642, 251);
-            this.textBox11.Name = "textBox11";
-            this.textBox11.Size = new System.Drawing.Size(271, 26);
-            this.textBox11.TabIndex = 25;
             // 
             // label11
             // 
             this.label11.AutoSize = true;
             this.label11.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))));
             this.label11.ForeColor = System.Drawing.Color.RoyalBlue;
-            this.label11.Location = new System.Drawing.Point(394, 254);
+            this.label11.Location = new System.Drawing.Point(430, 257);
             this.label11.Name = "label11";
             this.label11.Size = new System.Drawing.Size(192, 20);
             this.label11.TabIndex = 24;
             this.label11.Text = "Σχολείο που υπηρετεί";
             // 
-            // textBox7
-            // 
-            this.textBox7.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(161)));
-            this.textBox7.Location = new System.Drawing.Point(645, 218);
-            this.textBox7.Name = "textBox7";
-            this.textBox7.Size = new System.Drawing.Size(270, 26);
-            this.textBox7.TabIndex = 23;
-            // 
             // textBox8
             // 
             this.textBox8.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(161)));
-            this.textBox8.Location = new System.Drawing.Point(645, 186);
+            this.textBox8.Location = new System.Drawing.Point(658, 186);
             this.textBox8.Name = "textBox8";
             this.textBox8.Size = new System.Drawing.Size(153, 26);
             this.textBox8.TabIndex = 22;
@@ -360,7 +361,7 @@ namespace WindowsFormsApp9
             // textBox9
             // 
             this.textBox9.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(161)));
-            this.textBox9.Location = new System.Drawing.Point(644, 154);
+            this.textBox9.Location = new System.Drawing.Point(658, 154);
             this.textBox9.Name = "textBox9";
             this.textBox9.Size = new System.Drawing.Size(153, 26);
             this.textBox9.TabIndex = 21;
@@ -368,7 +369,7 @@ namespace WindowsFormsApp9
             // textBox10
             // 
             this.textBox10.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(161)));
-            this.textBox10.Location = new System.Drawing.Point(643, 124);
+            this.textBox10.Location = new System.Drawing.Point(658, 124);
             this.textBox10.Name = "textBox10";
             this.textBox10.Size = new System.Drawing.Size(186, 26);
             this.textBox10.TabIndex = 20;
@@ -378,7 +379,7 @@ namespace WindowsFormsApp9
             this.label7.AutoSize = true;
             this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))));
             this.label7.ForeColor = System.Drawing.Color.RoyalBlue;
-            this.label7.Location = new System.Drawing.Point(394, 221);
+            this.label7.Location = new System.Drawing.Point(430, 221);
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(137, 20);
             this.label7.TabIndex = 18;
@@ -389,7 +390,7 @@ namespace WindowsFormsApp9
             this.label8.AutoSize = true;
             this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))));
             this.label8.ForeColor = System.Drawing.Color.RoyalBlue;
-            this.label8.Location = new System.Drawing.Point(394, 157);
+            this.label8.Location = new System.Drawing.Point(430, 157);
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(115, 20);
             this.label8.TabIndex = 17;
@@ -400,7 +401,7 @@ namespace WindowsFormsApp9
             this.label9.AutoSize = true;
             this.label9.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))));
             this.label9.ForeColor = System.Drawing.Color.RoyalBlue;
-            this.label9.Location = new System.Drawing.Point(396, 189);
+            this.label9.Location = new System.Drawing.Point(432, 189);
             this.label9.Name = "label9";
             this.label9.Size = new System.Drawing.Size(70, 20);
             this.label9.TabIndex = 16;
@@ -411,7 +412,7 @@ namespace WindowsFormsApp9
             this.label10.AutoSize = true;
             this.label10.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))));
             this.label10.ForeColor = System.Drawing.Color.RoyalBlue;
-            this.label10.Location = new System.Drawing.Point(394, 128);
+            this.label10.Location = new System.Drawing.Point(430, 128);
             this.label10.Name = "label10";
             this.label10.Size = new System.Drawing.Size(134, 20);
             this.label10.TabIndex = 15;
@@ -420,7 +421,7 @@ namespace WindowsFormsApp9
             // textBox6
             // 
             this.textBox6.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(161)));
-            this.textBox6.Location = new System.Drawing.Point(195, 251);
+            this.textBox6.Location = new System.Drawing.Point(195, 253);
             this.textBox6.Name = "textBox6";
             this.textBox6.Size = new System.Drawing.Size(170, 26);
             this.textBox6.TabIndex = 13;
@@ -446,13 +447,13 @@ namespace WindowsFormsApp9
             this.textBox3.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(161)));
             this.textBox3.Location = new System.Drawing.Point(195, 159);
             this.textBox3.Name = "textBox3";
-            this.textBox3.Size = new System.Drawing.Size(170, 26);
+            this.textBox3.Size = new System.Drawing.Size(209, 26);
             this.textBox3.TabIndex = 10;
             // 
             // textBox2
             // 
             this.textBox2.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(161)));
-            this.textBox2.Location = new System.Drawing.Point(210, 131);
+            this.textBox2.Location = new System.Drawing.Point(201, 127);
             this.textBox2.Name = "textBox2";
             this.textBox2.Size = new System.Drawing.Size(120, 26);
             this.textBox2.TabIndex = 9;
@@ -476,7 +477,7 @@ namespace WindowsFormsApp9
             dataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
             dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
             this.dataGridView1.DefaultCellStyle = dataGridViewCellStyle2;
-            this.dataGridView1.Location = new System.Drawing.Point(16, 298);
+            this.dataGridView1.Location = new System.Drawing.Point(32, 298);
             this.dataGridView1.Name = "dataGridView1";
             dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle3.BackColor = System.Drawing.SystemColors.Control;
@@ -487,9 +488,8 @@ namespace WindowsFormsApp9
             dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
             this.dataGridView1.RowHeadersDefaultCellStyle = dataGridViewCellStyle3;
             this.dataGridView1.RowHeadersWidth = 51;
-            this.dataGridView1.Size = new System.Drawing.Size(1170, 428);
+            this.dataGridView1.Size = new System.Drawing.Size(1194, 428);
             this.dataGridView1.TabIndex = 8;
-            this.dataGridView1.CellMouseClick += new System.Windows.Forms.DataGridViewCellMouseEventHandler(this.dataGridView1_CellMouseClick);
             this.dataGridView1.CellValidating += new System.Windows.Forms.DataGridViewCellValidatingEventHandler(this.dataGridView1_CellValidating);
             this.dataGridView1.DataBindingComplete += new System.Windows.Forms.DataGridViewBindingCompleteEventHandler(this.dataGridView1_DataBindingComplete);
             // 
@@ -498,7 +498,7 @@ namespace WindowsFormsApp9
             this.label6.AutoSize = true;
             this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))));
             this.label6.ForeColor = System.Drawing.Color.RoyalBlue;
-            this.label6.Location = new System.Drawing.Point(10, 254);
+            this.label6.Location = new System.Drawing.Point(10, 256);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(105, 20);
             this.label6.TabIndex = 7;
@@ -571,7 +571,7 @@ namespace WindowsFormsApp9
             this.tabPage2.Location = new System.Drawing.Point(4, 25);
             this.tabPage2.Name = "tabPage2";
             this.tabPage2.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage2.Size = new System.Drawing.Size(1206, 734);
+            this.tabPage2.Size = new System.Drawing.Size(1256, 734);
             this.tabPage2.TabIndex = 1;
             this.tabPage2.Text = "Πίνακες";
             this.tabPage2.UseVisualStyleBackColor = true;
@@ -980,7 +980,7 @@ namespace WindowsFormsApp9
             this.tabPage3.Location = new System.Drawing.Point(4, 25);
             this.tabPage3.Name = "tabPage3";
             this.tabPage3.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage3.Size = new System.Drawing.Size(1206, 734);
+            this.tabPage3.Size = new System.Drawing.Size(1256, 734);
             this.tabPage3.TabIndex = 2;
             this.tabPage3.Text = "Αρχικοποίηση";
             this.tabPage3.UseVisualStyleBackColor = true;
@@ -1435,11 +1435,11 @@ namespace WindowsFormsApp9
             // 
             this.buttonSave.BackColor = System.Drawing.Color.Silver;
             this.buttonSave.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(161)));
-            this.buttonSave.Location = new System.Drawing.Point(33, 777);
+            this.buttonSave.Location = new System.Drawing.Point(95, 781);
             this.buttonSave.Name = "buttonSave";
             this.buttonSave.Size = new System.Drawing.Size(129, 83);
             this.buttonSave.TabIndex = 3;
-            this.buttonSave.Text = "Αποθήκευση";
+            this.buttonSave.Text = "Αποθήκευση αλλαγών";
             this.buttonSave.UseVisualStyleBackColor = false;
             this.buttonSave.Click += new System.EventHandler(this.buttonSave_Click);
             // 
@@ -1447,7 +1447,7 @@ namespace WindowsFormsApp9
             // 
             this.btnReport.BackColor = System.Drawing.Color.Silver;
             this.btnReport.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(161)));
-            this.btnReport.Location = new System.Drawing.Point(355, 777);
+            this.btnReport.Location = new System.Drawing.Point(417, 781);
             this.btnReport.Name = "btnReport";
             this.btnReport.Size = new System.Drawing.Size(129, 83);
             this.btnReport.TabIndex = 4;
@@ -1459,7 +1459,7 @@ namespace WindowsFormsApp9
             // 
             this.buttonChangeAM.BackColor = System.Drawing.Color.Silver;
             this.buttonChangeAM.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(161)));
-            this.buttonChangeAM.Location = new System.Drawing.Point(517, 777);
+            this.buttonChangeAM.Location = new System.Drawing.Point(579, 781);
             this.buttonChangeAM.Name = "buttonChangeAM";
             this.buttonChangeAM.Size = new System.Drawing.Size(129, 83);
             this.buttonChangeAM.TabIndex = 5;
@@ -1471,7 +1471,7 @@ namespace WindowsFormsApp9
             // 
             this.buttonTransferToWord.BackColor = System.Drawing.Color.Silver;
             this.buttonTransferToWord.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(161)));
-            this.buttonTransferToWord.Location = new System.Drawing.Point(841, 777);
+            this.buttonTransferToWord.Location = new System.Drawing.Point(903, 781);
             this.buttonTransferToWord.Name = "buttonTransferToWord";
             this.buttonTransferToWord.Size = new System.Drawing.Size(129, 83);
             this.buttonTransferToWord.TabIndex = 6;
@@ -1483,7 +1483,7 @@ namespace WindowsFormsApp9
             // 
             this.buttonAddNewEmployee.BackColor = System.Drawing.Color.Silver;
             this.buttonAddNewEmployee.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(161)));
-            this.buttonAddNewEmployee.Location = new System.Drawing.Point(681, 777);
+            this.buttonAddNewEmployee.Location = new System.Drawing.Point(743, 781);
             this.buttonAddNewEmployee.Name = "buttonAddNewEmployee";
             this.buttonAddNewEmployee.Size = new System.Drawing.Size(129, 83);
             this.buttonAddNewEmployee.TabIndex = 7;
@@ -1495,7 +1495,7 @@ namespace WindowsFormsApp9
             // 
             this.buttonCancel.BackColor = System.Drawing.Color.Silver;
             this.buttonCancel.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(161)));
-            this.buttonCancel.Location = new System.Drawing.Point(190, 777);
+            this.buttonCancel.Location = new System.Drawing.Point(252, 781);
             this.buttonCancel.Name = "buttonCancel";
             this.buttonCancel.Size = new System.Drawing.Size(129, 83);
             this.buttonCancel.TabIndex = 8;
@@ -1507,7 +1507,7 @@ namespace WindowsFormsApp9
             // 
             this.buttonKwdikoiAdeiwnReport.BackColor = System.Drawing.Color.Silver;
             this.buttonKwdikoiAdeiwnReport.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(161)));
-            this.buttonKwdikoiAdeiwnReport.Location = new System.Drawing.Point(1005, 777);
+            this.buttonKwdikoiAdeiwnReport.Location = new System.Drawing.Point(1067, 781);
             this.buttonKwdikoiAdeiwnReport.Name = "buttonKwdikoiAdeiwnReport";
             this.buttonKwdikoiAdeiwnReport.Size = new System.Drawing.Size(129, 83);
             this.buttonKwdikoiAdeiwnReport.TabIndex = 9;
@@ -1519,7 +1519,7 @@ namespace WindowsFormsApp9
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1285, 888);
+            this.ClientSize = new System.Drawing.Size(1288, 888);
             this.Controls.Add(this.buttonKwdikoiAdeiwnReport);
             this.Controls.Add(this.buttonCancel);
             this.Controls.Add(this.buttonAddNewEmployee);
@@ -1529,6 +1529,7 @@ namespace WindowsFormsApp9
             this.Controls.Add(this.buttonSave);
             this.Controls.Add(this.tabControl1);
             this.Name = "Form1";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Form1";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.Form1_FormClosing);
             this.Load += new System.EventHandler(this.Form1_Load);
@@ -1582,7 +1583,6 @@ namespace WindowsFormsApp9
         private System.Windows.Forms.Button btnReport;
         private System.Windows.Forms.Button buttonChangeAM;
         private System.Windows.Forms.Button buttonTransferToWord;
-        private System.Windows.Forms.TextBox textBox7;
         private System.Windows.Forms.TextBox textBox8;
         private System.Windows.Forms.TextBox textBox9;
         private System.Windows.Forms.TextBox textBox10;
@@ -1594,7 +1594,6 @@ namespace WindowsFormsApp9
         private System.Windows.Forms.TextBox textBox13;
         private System.Windows.Forms.Label label12;
         private System.Windows.Forms.Label label13;
-        private System.Windows.Forms.TextBox textBox11;
         private System.Windows.Forms.Label label11;
         private System.Windows.Forms.Label label14;
         private System.Windows.Forms.CheckBox checkBox1;
@@ -1679,6 +1678,8 @@ namespace WindowsFormsApp9
         private TextBox t39;
         private TextBox t40;
         private Label label34;
+        private ComboBox comboBoxThesisYpiretisis;
+        private TextBox textBox7;
     }
 }
 

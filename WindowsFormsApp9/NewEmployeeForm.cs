@@ -1,4 +1,5 @@
-﻿using System;
+﻿using MySql.Data.MySqlClient;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -16,7 +17,7 @@ namespace WindowsFormsApp9
 
 
         private DataTable _stoixeiaTable;
-
+        public string newAM { get; private set; }
 
         public NewEmployeeForm(DataTable stoixeiaTable)
         {
@@ -41,6 +42,34 @@ namespace WindowsFormsApp9
                 "Αναπληρωτής ΕΣΠΑ Π.Ε.Π. ΑΤΤΙΚΗ",
                 "Αναπληρωτής ΕΣΠΑ ΚΟΙΝΩΝΙΚΗ ΣΥΝΟΧΗ"
              });
+
+            string queryString2 = @"
+SELECT * FROM schools";
+
+            String connStr = "server=localhost;user=root;database=movedb;port=3306;password=root;CHARSET=greek";
+            //connStr = "server=localhost;user=root;database=movedb;port=3306;password=root;CHARSET=greek";
+            var conn = new MySql.Data.MySqlClient.MySqlConnection(connStr);
+            try
+            {
+                conn.Open();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error: " + ex.Message);
+            }
+
+
+            // Δημιουργία Adapter και DataTable
+            var SchoolsTable = new DataTable();
+            MySqlDataAdapter SchoolsAdapter = new MySqlDataAdapter(queryString2, conn);
+            SchoolsAdapter.Fill(SchoolsTable);
+
+
+            comboBoxOrganiki.DataSource = SchoolsTable;
+            comboBoxOrganiki.DisplayMember = "school";
+            comboBoxOrganiki.ValueMember = "school"; // since you're storing the string itself
+            comboBoxOrganiki.DropDownStyle = ComboBoxStyle.DropDownList;
+            
         }
 
         
@@ -85,7 +114,7 @@ namespace WindowsFormsApp9
                 newRow["PATRWNYMO"] = textBox5.Text;
                 newRow["MHTRWNYMO"] = textBox6.Text;
                 newRow["KLADOS"] = textBox8.Text;
-                newRow["ORGANIKH_THESH"] = textBox7.Text;
+                newRow["ORGANIKH_THESH"] = comboBoxOrganiki.SelectedValue;
                 newRow["SXOLEIO_POY_YPHRETEI"] = textBox11.Text;
                 newRow["SEX"] = checkBox1.Checked;
                 newRow["KINHTO"] = textBox12.Text;
@@ -95,6 +124,7 @@ namespace WindowsFormsApp9
 
                 // Add to parent DataTable
                 _stoixeiaTable.Rows.Add(newRow);
+                newAM = textBox2.Text;
                 //MessageBox.Show("RowState after Add: " + newRow.RowState.ToString());
 
                 // Form will close automatically because DialogResult = OK

@@ -36,7 +36,6 @@
             this.label13 = new System.Windows.Forms.Label();
             this.textBox11 = new System.Windows.Forms.TextBox();
             this.label11 = new System.Windows.Forms.Label();
-            this.textBox7 = new System.Windows.Forms.TextBox();
             this.textBox8 = new System.Windows.Forms.TextBox();
             this.textBox9 = new System.Windows.Forms.TextBox();
             this.textBox10 = new System.Windows.Forms.TextBox();
@@ -62,6 +61,7 @@
             this.buttonOK = new System.Windows.Forms.Button();
             this.label33 = new System.Windows.Forms.Label();
             this.EmployeeTypeComboBox = new System.Windows.Forms.ComboBox();
+            this.comboBoxOrganiki = new System.Windows.Forms.ComboBox();
             this.SuspendLayout();
             // 
             // checkBox1
@@ -141,14 +141,6 @@
             this.label11.Size = new System.Drawing.Size(192, 20);
             this.label11.TabIndex = 50;
             this.label11.Text = "Σχολείο που υπηρετεί";
-            // 
-            // textBox7
-            // 
-            this.textBox7.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(161)));
-            this.textBox7.Location = new System.Drawing.Point(244, 287);
-            this.textBox7.Name = "textBox7";
-            this.textBox7.Size = new System.Drawing.Size(239, 26);
-            this.textBox7.TabIndex = 49;
             // 
             // textBox8
             // 
@@ -401,11 +393,20 @@
             this.EmployeeTypeComboBox.Size = new System.Drawing.Size(375, 28);
             this.EmployeeTypeComboBox.TabIndex = 70;
             // 
+            // comboBoxOrganiki
+            // 
+            this.comboBoxOrganiki.FormattingEnabled = true;
+            this.comboBoxOrganiki.Location = new System.Drawing.Point(245, 288);
+            this.comboBoxOrganiki.Name = "comboBoxOrganiki";
+            this.comboBoxOrganiki.Size = new System.Drawing.Size(371, 24);
+            this.comboBoxOrganiki.TabIndex = 72;
+            // 
             // NewEmployeeForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(885, 381);
+            this.Controls.Add(this.comboBoxOrganiki);
             this.Controls.Add(this.label33);
             this.Controls.Add(this.EmployeeTypeComboBox);
             this.Controls.Add(this.buttonCancel);
@@ -428,7 +429,6 @@
             this.Controls.Add(this.label13);
             this.Controls.Add(this.textBox11);
             this.Controls.Add(this.label11);
-            this.Controls.Add(this.textBox7);
             this.Controls.Add(this.textBox8);
             this.Controls.Add(this.textBox9);
             this.Controls.Add(this.textBox10);
@@ -458,7 +458,6 @@
         private System.Windows.Forms.Label label13;
         private System.Windows.Forms.TextBox textBox11;
         private System.Windows.Forms.Label label11;
-        private System.Windows.Forms.TextBox textBox7;
         private System.Windows.Forms.TextBox textBox8;
         private System.Windows.Forms.TextBox textBox9;
         private System.Windows.Forms.TextBox textBox10;
@@ -484,5 +483,6 @@
         private System.Windows.Forms.Button buttonOK;
         private System.Windows.Forms.Label label33;
         private System.Windows.Forms.ComboBox EmployeeTypeComboBox;
+        private System.Windows.Forms.ComboBox comboBoxOrganiki;
     }
 }
